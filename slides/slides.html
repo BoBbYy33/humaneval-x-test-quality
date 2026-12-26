@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How good are the tests in HumanEval-X?</title>
+<style>
+  @page { size: 338mm 190mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #191919; }
+  .slide { width: 338mm; height: 190mm; padding: 16mm 20mm; page-break-after: always;
+           position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .slide:last-child { page-break-after: auto; }
+  .num { position: absolute; bottom: 9mm; right: 20mm; font-size: 11pt; color: #aaa; }
+  h1 { font-size: 40pt; line-height: 1.08; margin: 0 0 6mm; letter-spacing: -1pt; }
+  h2 { font-size: 26pt; margin: 0 0 7mm; letter-spacing: -0.5pt; }
+  .kicker { font-size: 12pt; color: #257de0; text-transform: uppercase; letter-spacing: 1.6pt;
+            margin: 0 0 5mm; font-weight: 600; }
+  p { font-size: 15pt; line-height: 1.45; margin: 0 0 4mm; max-width: 250mm; }
+  .big { font-size: 20pt; line-height: 1.35; }
+  ul { font-size: 14.5pt; line-height: 1.45; margin: 0; padding-left: 7mm; }
+  li { margin-bottom: 3.5mm; }
+  code { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 0.88em;
+         background: #f1f1f1; padding: 1px 4px; border-radius: 3px; }
+  pre { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5pt; background: #f7f7f7;
+        border-left: 3pt solid #257de0; padding: 5mm 6mm; margin: 0 0 5mm; line-height: 1.5; }
+  .hero { font-size: 58pt; font-weight: 700; color: #257de0; letter-spacing: -2pt; line-height: 1; }
+  .stats { display: flex; gap: 14mm; margin: 2mm 0 7mm; }
+  .stat .v { font-size: 40pt; font-weight: 700; letter-spacing: -1.5pt; line-height: 1.05; }
+  .stat .l { font-size: 11.5pt; color: #666; line-height: 1.3; max-width: 52mm; }
+  .cols2 { display: flex; gap: 14mm; flex: 1; }
+  .cols2 > div { flex: 1; }
+  .note { font-size: 12pt; color: #666; }
+  .band { background: #f4f8fe; border-left: 3pt solid #257de0; padding: 6mm 7mm; margin: 0 0 5mm; }
+  .band p { margin: 0; }
+  .chart { text-align: center; margin: 0; }
+  table { border-collapse: collapse; font-size: 13pt; width: 100%; }
+  th { text-align: left; border-bottom: 1pt solid #999; padding: 2mm 4mm 2mm 0; }
+  td { padding: 2mm 4mm 2mm 0; border-bottom: 0.5pt solid #e8e8e8; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <p class="kicker">Introduction to Software Engineering &middot; 2027A</p>
+  <h1>How good are the tests<br>in HumanEval-X?</h1>
+  <p class="big" style="max-width:220mm">
+    AI code-generation benchmarks score a model by whether its code passes
+    <em>the benchmark's own tests</em>. Nobody checks those tests.
+  </p>
+  <div style="margin-top:auto">
+    <p class="big" style="margin-bottom:2mm">We measured them, and found:</p>
+    <p class="hero">19 wrong programs</p>
+    <p class="big" style="margin-top:2mm">that HumanEval-X accepts as correct.</p>
+  </div>
+  <div class="num">1</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The tool</p>
+  <h2>Four techniques, one command</h2>
+  <div class="cols2">
+    <div>
+      <table>
+        <tr><th style="width:42%">Technique</th><th>What it answers</th></tr>
+        <tr><td><strong>Mutation testing</strong><br><span class="note">PIT 1.17.4</span></td>
+            <td>How many faulty versions of the solution does the suite detect?</td></tr>
+        <tr><td><strong>Coverage</strong><br><span class="note">JaCoCo 0.8.12</span></td>
+            <td>Which branches does the suite reach?</td></tr>
+        <tr><td><strong>Input-space analysis</strong><br><span class="note">written for this project</span></td>
+            <td>Which categories of input does it never try?</td></tr>
+        <tr><td><strong>Wrong-program check</strong><br><span class="note">written for this project</span></td>
+            <td>Rebuilds each surviving mutant as a real program and re-runs the suite.</td></tr>
+      </table>
+    </div>
+    <div>
+      <p>Each problem gets its own generated Maven project &mdash; every solution is a class
+         <code>Solution</code> in the default package, so the reports would otherwise collide.</p>
+      <div class="band">
+        <p><strong>The benchmark's tests are not JUnit tests.</strong> Each one is a
+        <code>main</code> that collects every case into one list of booleans:</p>
+      </div>
+      <pre>if (correct.contains(false))
+    throw new AssertionError();</pre>
+      <p>Twelve cases, <strong>one verdict</strong>, no idea which failed. Across all 40 problems the
+         assertion count is exactly one. The tool wraps that <code>main</code> in JUnit so PIT and
+         JaCoCo can drive it.</p>
+    </div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Results &middot; 40 Java problems</p>
+  <h2>Coverage is not the signal</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">92.8%</div><div class="l">mean mutation score</div></div>
+    <div class="stat"><div class="v">97.7%</div><div class="l">mean branch coverage</div></div>
+    <div class="stat"><div class="v">9 of 30</div><div class="l">problems with <em>full</em> branch coverage still miss a mutant</div></div>
+    <div class="stat"><div class="v">40 of 40</div><div class="l">suites never try an invalid input</div></div>
+  </div>
+  {{chart:mutation_vs_coverage_top.svg}}
+  <p class="note" style="text-align:center;margin-top:3mm">
+    Branch coverage says the test <em>executed</em> the line. It never says the test would have
+    noticed the line being wrong.</p>
+  <div class="num">3</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The striking one</p>
+  <h2>Java/34 &mdash; <code style="font-size:0.85em">unique</code>: delete the sort, nobody notices</h2>
+  <div class="cols2">
+    <div>
+      <p>The task: <em>"return sorted unique elements in a list."</em> The whole suite is one case.</p>
+      <pre>result = new ArrayList&lt;&gt;(new HashSet&lt;&gt;(l));
+Collections.sort(result);  &lt;-- delete this</pre>
+      <p>We rebuilt it and ran the benchmark: a <code>unique</code> that <strong>never sorts</strong>
+         is accepted as correct.</p>
+      <p>The single test input is <code>[5,3,5,2,3,3,9,0,123]</code> &mdash; small, non-negative,
+         and <code>HashSet</code> returns those in ascending order anyway. The word "sorted" is
+         never actually tested.</p>
+      <div class="band">
+        <p>One negative number would have caught it:<br>
+        <code>unique([8, -13])</code> returns <code>[8, -13]</code>, not <code>[-13, 8]</code>.</p>
+      </div>
+    </div>
+    <div>
+      <p><strong>And it is not an isolated case.</strong> Half of all 32 surviving mutants are a
+         single comparison moved by one:</p>
+      <pre>distance &lt; threshold
+    -&gt; distance &lt;= threshold</pre>
+      <p>Accepted by <code>Java/0</code>, which has 100% branch coverage. That is not a typo &mdash;
+         it is a <em>different specification</em>, "closer than" versus "no farther than", and the
+         benchmark cannot tell them apart.</p>
+      <p class="note">36 of 40 suites never pass a negative number; 18 never test a boundary. The
+         input-space analysis predicts exactly where mutation testing then finds the holes.</p>
+    </div>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">What should change</p>
+  <h2>Recommendations</h2>
+  <div class="cols2">
+    <div>
+      <ul>
+        <li><strong>Report mutation score alongside pass@k.</strong> One PIT run per problem. It is
+            the only measure we tried that correlates with accepting wrong programs &mdash; branch
+            coverage, at 97.7%, discriminates almost nothing.</li>
+        <li><strong>Add a boundary case for every comparison.</strong> Half the surviving mutants
+            are one moved comparison.</li>
+        <li><strong>Add one negative, one empty, one single-element case per problem.</strong>
+            Cheap, mechanical, and enough to catch <code>Java/34</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><strong>Assert per case, not per suite.</strong> One assertion for twelve cases throws
+            away which one failed, and makes a nearly-correct program look identical to a completely
+            wrong one.</li>
+        <li><strong>Treat a surviving mutant as a missing test.</strong> Our 20 rebuilt programs are
+            directly 20 test cases the benchmark should already contain.</li>
+      </ul>
+      <div class="band" style="margin-top:6mm">
+        <p><strong>Reproduce everything:</strong> <code>./run.sh</code><br>
+        <span class="note">Needs only a JDK&nbsp;21, Maven and Python&nbsp;3 &mdash; no packages to install.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+</body>
+</html>

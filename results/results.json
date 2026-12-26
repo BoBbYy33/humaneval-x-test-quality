@@ -1,0 +1,1923 @@
+{
+  "dataset": {
+    "url": "https://huggingface.co/datasets/THUDM/humaneval-x/resolve/main/data/java/data/humaneval.jsonl",
+    "sha256": "2157a77a6ff808020adc20142228b4ff698048c0696b33110786400c47c5d79c",
+    "problems": 164
+  },
+  "tooling": {
+    "mutation_testing": "PIT 1.17.4, mutators STRONGER",
+    "coverage": "JaCoCo 0.8.12",
+    "tests": "JUnit 5.11.4"
+  },
+  "evaluated": 40,
+  "seconds": 397.2,
+  "failures": [],
+  "problems": [
+    {
+      "task_id": "Java/0",
+      "method": "hasCloseElements",
+      "suite_passes": true,
+      "mutants_total": 13,
+      "mutants_killed": 11,
+      "mutants_survived": 2,
+      "mutation_score": 0.8461538461538461,
+      "instructions_covered": 42,
+      "instructions_total": 42,
+      "instruction_coverage": 1.0,
+      "branches_covered": 6,
+      "branches_total": 6,
+      "branch_coverage": 1.0,
+      "method_call_sites": 7,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 7.0,
+      "test_lines": 17,
+      "categories_present": [
+        "duplicate"
+      ],
+      "categories_missing": [
+        "boundary",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.14285714285714285,
+      "largest_collection": 6,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 6,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "hasCloseElements"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 9,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "hasCloseElements"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 6: changed conditional boundary",
+          "line": 6,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "for (int i = 0; i < numbers.size(); i++) {",
+          "changed_line": "for (int i = 0; i <= numbers.size(); i++) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 9: changed conditional boundary",
+          "line": 9,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "if (distance < threshold) return true;",
+          "changed_line": "if (distance <= threshold) return true;",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 2,
+      "wrong_programs_accepted": 2
+    },
+    {
+      "task_id": "Java/1",
+      "method": "separateParenGroups",
+      "suite_passes": true,
+      "mutants_total": 10,
+      "mutants_killed": 10,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 59,
+      "instructions_total": 59,
+      "instruction_coverage": 1.0,
+      "branches_covered": 8,
+      "branches_total": 8,
+      "branch_coverage": 1.0,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 20,
+      "categories_present": [
+        "large",
+        "single"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "invalid",
+        "negative"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/2",
+      "method": "truncateNumber",
+      "suite_passes": true,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 7,
+      "instructions_total": 7,
+      "instruction_coverage": 1.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.0,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/3",
+      "method": "belowZero",
+      "suite_passes": true,
+      "mutants_total": 6,
+      "mutants_killed": 6,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 27,
+      "instructions_total": 27,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 6,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 6.0,
+      "test_lines": 16,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "negative"
+      ],
+      "categories_missing": [
+        "invalid",
+        "large",
+        "single"
+      ],
+      "category_coverage": 0.5714285714285714,
+      "largest_collection": 8,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/4",
+      "method": "meanAbsoluteDeviation",
+      "suite_passes": true,
+      "mutants_total": 6,
+      "mutants_killed": 6,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 54,
+      "instructions_total": 54,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.0,
+      "largest_collection": 5,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/5",
+      "method": "intersperse",
+      "suite_passes": true,
+      "mutants_total": 8,
+      "mutants_killed": 8,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 47,
+      "instructions_total": 47,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "duplicate",
+        "empty"
+      ],
+      "categories_missing": [
+        "boundary",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 7,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/6",
+      "method": "parseNestedParens",
+      "suite_passes": true,
+      "mutants_total": 8,
+      "mutants_killed": 6,
+      "mutants_survived": 2,
+      "mutation_score": 0.75,
+      "instructions_covered": 69,
+      "instructions_total": 69,
+      "instruction_coverage": 1.0,
+      "branches_covered": 7,
+      "branches_total": 8,
+      "branch_coverage": 0.875,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "large",
+        "single"
+      ],
+      "categories_missing": [
+        "empty",
+        "invalid",
+        "negative"
+      ],
+      "category_coverage": 0.5714285714285714,
+      "largest_collection": 4,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 9,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "parseNestedParens"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 9,
+          "mutator": "RemoveConditionalMutator_ORDER_IF",
+          "description": "removed conditional - replaced comparison check with true",
+          "method": "parseNestedParens"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 9: changed conditional boundary",
+          "line": 9,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "if (group.length() > 0) {",
+          "changed_line": "if (group.length() >= 0) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    },
+    {
+      "task_id": "Java/7",
+      "method": "filterBySubstring",
+      "suite_passes": true,
+      "mutants_total": 3,
+      "mutants_killed": 3,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 28,
+      "instructions_total": 28,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 14,
+      "categories_present": [
+        "duplicate",
+        "empty"
+      ],
+      "categories_missing": [
+        "boundary",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 6,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/8",
+      "method": "sumProduct",
+      "suite_passes": true,
+      "mutants_total": 3,
+      "mutants_killed": 3,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 41,
+      "instructions_total": 41,
+      "instruction_coverage": 1.0,
+      "branches_covered": 2,
+      "branches_total": 2,
+      "branch_coverage": 1.0,
+      "method_call_sites": 5,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 5.0,
+      "test_lines": 15,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "single"
+      ],
+      "categories_missing": [
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.5714285714285714,
+      "largest_collection": 3,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/9",
+      "method": "rollingMax",
+      "suite_passes": true,
+      "mutants_total": 10,
+      "mutants_killed": 8,
+      "mutants_survived": 2,
+      "mutation_score": 0.8,
+      "instructions_covered": 51,
+      "instructions_total": 51,
+      "instruction_coverage": 1.0,
+      "branches_covered": 6,
+      "branches_total": 6,
+      "branch_coverage": 1.0,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 14,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "empty"
+      ],
+      "categories_missing": [
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.42857142857142855,
+      "largest_collection": 5,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 14,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "rollingMax"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 8,
+          "mutator": "EmptyObjectReturnValsMutator",
+          "description": "replaced return value with Collections.emptyList for Solution::rollingMax",
+          "method": "rollingMax"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 14: changed conditional boundary",
+          "line": 14,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "if (numbers.get(i) > rollingMax) {",
+          "changed_line": "if (numbers.get(i) >= rollingMax) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    },
+    {
+      "task_id": "Java/10",
+      "method": "makePalindrome",
+      "suite_passes": true,
+      "mutants_total": 16,
+      "mutants_killed": 14,
+      "mutants_survived": 2,
+      "mutation_score": 0.875,
+      "instructions_covered": 54,
+      "instructions_total": 54,
+      "instruction_coverage": 1.0,
+      "branches_covered": 8,
+      "branches_total": 8,
+      "branch_coverage": 1.0,
+      "method_call_sites": 5,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 5.0,
+      "test_lines": 15,
+      "categories_present": [
+        "empty",
+        "single"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 11,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "isPalindrome"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 21,
+          "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "description": "removed conditional - replaced equality check with false",
+          "method": "makePalindrome"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 11: changed conditional boundary",
+          "line": 11,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "while (i < j) {",
+          "changed_line": "while (i <= j) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    },
+    {
+      "task_id": "Java/11",
+      "method": "stringXor",
+      "suite_passes": true,
+      "mutants_total": 6,
+      "mutants_killed": 6,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 34,
+      "instructions_total": 34,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "single"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.14285714285714285,
+      "largest_collection": 2,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/12",
+      "method": "longest",
+      "suite_passes": true,
+      "mutants_total": 6,
+      "mutants_killed": 6,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 34,
+      "instructions_total": 34,
+      "instruction_coverage": 1.0,
+      "branches_covered": 6,
+      "branches_total": 6,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "empty",
+        "single"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 6,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/13",
+      "method": "greatestCommonDivisor",
+      "suite_passes": true,
+      "mutants_total": 16,
+      "mutants_killed": 13,
+      "mutants_survived": 3,
+      "mutation_score": 0.8125,
+      "instructions_covered": 31,
+      "instructions_total": 33,
+      "instruction_coverage": 0.9393939393939394,
+      "branches_covered": 7,
+      "branches_total": 8,
+      "branch_coverage": 0.875,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 14,
+      "categories_present": [
+        "boundary"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.14285714285714285,
+      "largest_collection": 2,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 12,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "greatestCommonDivisor"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 9,
+          "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "description": "removed conditional - replaced equality check with false",
+          "method": "greatestCommonDivisor"
+        },
+        {
+          "status": "NO_COVERAGE",
+          "line": 10,
+          "mutator": "PrimitiveReturnsMutator",
+          "description": "replaced int return with 0 for Solution::greatestCommonDivisor",
+          "method": "greatestCommonDivisor"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 12: changed conditional boundary",
+          "line": 12,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "if (a > b) {",
+          "changed_line": "if (a >= b) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    },
+    {
+      "task_id": "Java/14",
+      "method": "allPrefixes",
+      "suite_passes": true,
+      "mutants_total": 4,
+      "mutants_killed": 4,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 24,
+      "instructions_total": 24,
+      "instruction_coverage": 1.0,
+      "branches_covered": 2,
+      "branches_total": 2,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "empty",
+        "single"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 6,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/15",
+      "method": "stringSequence",
+      "suite_passes": true,
+      "mutants_total": 4,
+      "mutants_killed": 4,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 29,
+      "instructions_total": 29,
+      "instruction_coverage": 1.0,
+      "branches_covered": 2,
+      "branches_total": 2,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "boundary",
+        "large",
+        "single"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "negative"
+      ],
+      "category_coverage": 0.42857142857142855,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/16",
+      "method": "countDistinctCharacters",
+      "suite_passes": true,
+      "mutants_total": 1,
+      "mutants_killed": 1,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 33,
+      "instructions_total": 33,
+      "instruction_coverage": 1.0,
+      "branches_covered": 2,
+      "branches_total": 2,
+      "branch_coverage": 1.0,
+      "method_call_sites": 5,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 5.0,
+      "test_lines": 15,
+      "categories_present": [
+        "boundary",
+        "empty"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/17",
+      "method": "parseMusic",
+      "suite_passes": true,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 54,
+      "instructions_total": 54,
+      "instruction_coverage": 1.0,
+      "branches_covered": 6,
+      "branches_total": 6,
+      "branch_coverage": 1.0,
+      "method_call_sites": 5,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 5.0,
+      "test_lines": 15,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "large"
+      ],
+      "categories_missing": [
+        "invalid",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.5714285714285714,
+      "largest_collection": 8,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/18",
+      "method": "howManyTimes",
+      "suite_passes": true,
+      "mutants_total": 10,
+      "mutants_killed": 10,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 31,
+      "instructions_total": 31,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 14,
+      "categories_present": [
+        "boundary",
+        "empty",
+        "single"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.42857142857142855,
+      "largest_collection": 2,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/19",
+      "method": "sortNumbers",
+      "suite_passes": true,
+      "mutants_total": 4,
+      "mutants_killed": 4,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 134,
+      "instructions_total": 167,
+      "instruction_coverage": 0.8023952095808383,
+      "branches_covered": 19,
+      "branches_total": 26,
+      "branch_coverage": 0.7307692307692307,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 14,
+      "categories_present": [
+        "empty",
+        "large"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "invalid",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/20",
+      "method": "findClosestElements",
+      "suite_passes": true,
+      "mutants_total": 16,
+      "mutants_killed": 13,
+      "mutants_survived": 3,
+      "mutation_score": 0.8125,
+      "instructions_covered": 100,
+      "instructions_total": 100,
+      "instruction_coverage": 1.0,
+      "branches_covered": 6,
+      "branches_total": 6,
+      "branch_coverage": 1.0,
+      "method_call_sites": 5,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 5.0,
+      "test_lines": 15,
+      "categories_present": [
+        "duplicate"
+      ],
+      "categories_missing": [
+        "boundary",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.14285714285714285,
+      "largest_collection": 6,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 10,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "findClosestElements"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 12,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "findClosestElements"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 9,
+          "mutator": "MathMutator",
+          "description": "Replaced double subtraction with addition",
+          "method": "findClosestElements"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 10: changed conditional boundary",
+          "line": 10,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "for (int i = 0; i < numbers.size(); i++) {",
+          "changed_line": "for (int i = 0; i <= numbers.size(); i++) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 12: changed conditional boundary",
+          "line": 12,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "if (Math.abs(numbers.get(i) - numbers.get(j)) < distance) {",
+          "changed_line": "if (Math.abs(numbers.get(i) - numbers.get(j)) <= distance) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 9: Replaced double subtraction with addition",
+          "line": 9,
+          "mutator": "MathMutator",
+          "original_line": "double distance = Math.abs(numbers.get(1) - numbers.get(0));",
+          "changed_line": "double distance = Math.abs(numbers.get(1) + numbers.get(0));",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 3,
+      "wrong_programs_accepted": 3
+    },
+    {
+      "task_id": "Java/21",
+      "method": "rescaleToUnit",
+      "suite_passes": true,
+      "mutants_total": 4,
+      "mutants_killed": 4,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 42,
+      "instructions_total": 42,
+      "instruction_coverage": 1.0,
+      "branches_covered": 2,
+      "branches_total": 2,
+      "branch_coverage": 1.0,
+      "method_call_sites": 5,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 5.0,
+      "test_lines": 15,
+      "categories_present": [],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.0,
+      "largest_collection": 5,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/22",
+      "method": "filterIntergers",
+      "suite_passes": true,
+      "mutants_total": 3,
+      "mutants_killed": 3,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 27,
+      "instructions_total": 27,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "duplicate",
+        "empty"
+      ],
+      "categories_missing": [
+        "boundary",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 6,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/23",
+      "method": "strlen",
+      "suite_passes": true,
+      "mutants_total": 1,
+      "mutants_killed": 1,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 6,
+      "instructions_total": 6,
+      "instruction_coverage": 1.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "boundary",
+        "empty",
+        "single"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.42857142857142855,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/24",
+      "method": "largestDivisor",
+      "suite_passes": true,
+      "mutants_total": 9,
+      "mutants_killed": 6,
+      "mutants_survived": 3,
+      "mutation_score": 0.6666666666666666,
+      "instructions_covered": 17,
+      "instructions_total": 19,
+      "instruction_coverage": 0.8947368421052632,
+      "branches_covered": 3,
+      "branches_total": 4,
+      "branch_coverage": 0.75,
+      "method_call_sites": 5,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 5.0,
+      "test_lines": 15,
+      "categories_present": [
+        "boundary"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.14285714285714285,
+      "largest_collection": 1,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 6,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "largestDivisor"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 6,
+          "mutator": "RemoveConditionalMutator_ORDER_IF",
+          "description": "removed conditional - replaced comparison check with true",
+          "method": "largestDivisor"
+        },
+        {
+          "status": "NO_COVERAGE",
+          "line": 11,
+          "mutator": "PrimitiveReturnsMutator",
+          "description": "replaced int return with 0 for Solution::largestDivisor",
+          "method": "largestDivisor"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 6: changed conditional boundary",
+          "line": 6,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "for (int i = n - 1; i > 0; i--) {",
+          "changed_line": "for (int i = n - 1; i >= 0; i--) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    },
+    {
+      "task_id": "Java/25",
+      "method": "factorize",
+      "suite_passes": true,
+      "mutants_total": 7,
+      "mutants_killed": 7,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 30,
+      "instructions_total": 30,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 8,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 8.0,
+      "test_lines": 18,
+      "categories_present": [
+        "duplicate",
+        "single"
+      ],
+      "categories_missing": [
+        "boundary",
+        "empty",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 6,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/26",
+      "method": "removeDuplicates",
+      "suite_passes": true,
+      "mutants_total": 5,
+      "mutants_killed": 5,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 55,
+      "instructions_total": 55,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "empty"
+      ],
+      "categories_missing": [
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.42857142857142855,
+      "largest_collection": 7,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/27",
+      "method": "flipCase",
+      "suite_passes": true,
+      "mutants_total": 6,
+      "mutants_killed": 6,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 38,
+      "instructions_total": 38,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "empty",
+        "large"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "invalid",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/28",
+      "method": "concatenate",
+      "suite_passes": true,
+      "mutants_total": 1,
+      "mutants_killed": 1,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 7,
+      "instructions_total": 7,
+      "instruction_coverage": 1.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "empty",
+        "single"
+      ],
+      "categories_missing": [
+        "boundary",
+        "duplicate",
+        "invalid",
+        "large",
+        "negative"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 5,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/29",
+      "method": "filterByPrefix",
+      "suite_passes": true,
+      "mutants_total": 3,
+      "mutants_killed": 3,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 16,
+      "instructions_total": 16,
+      "instruction_coverage": 1.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "branch_coverage": 1.0,
+      "method_call_sites": 2,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 2.0,
+      "test_lines": 12,
+      "categories_present": [
+        "duplicate",
+        "empty"
+      ],
+      "categories_missing": [
+        "boundary",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 6,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/30",
+      "method": "getPositive",
+      "suite_passes": true,
+      "mutants_total": 5,
+      "mutants_killed": 5,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 18,
+      "instructions_total": 18,
+      "instruction_coverage": 1.0,
+      "branches_covered": 2,
+      "branches_total": 2,
+      "branch_coverage": 1.0,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 14,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "empty",
+        "negative"
+      ],
+      "categories_missing": [
+        "invalid",
+        "large",
+        "single"
+      ],
+      "category_coverage": 0.5714285714285714,
+      "largest_collection": 11,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/31",
+      "method": "isPrime",
+      "suite_passes": true,
+      "mutants_total": 12,
+      "mutants_killed": 11,
+      "mutants_survived": 1,
+      "mutation_score": 0.9166666666666666,
+      "instructions_covered": 23,
+      "instructions_total": 23,
+      "instruction_coverage": 1.0,
+      "branches_covered": 6,
+      "branches_total": 6,
+      "branch_coverage": 1.0,
+      "method_call_sites": 13,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 13.0,
+      "test_lines": 23,
+      "categories_present": [
+        "boundary",
+        "large"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 6,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "isPrime"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 6: changed conditional boundary",
+          "line": 6,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "if (n < 2) {",
+          "changed_line": "if (n <= 2) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    },
+    {
+      "task_id": "Java/32",
+      "method": "findZero",
+      "suite_passes": true,
+      "mutants_total": 23,
+      "mutants_killed": 16,
+      "mutants_survived": 7,
+      "mutation_score": 0.6956521739130435,
+      "instructions_covered": 85,
+      "instructions_total": 85,
+      "instruction_coverage": 1.0,
+      "branches_covered": 8,
+      "branches_total": 8,
+      "branch_coverage": 1.0,
+      "method_call_sites": 1,
+      "assertions": 1,
+      "calls_in_loop": true,
+      "call_sites_per_assertion": 1.0,
+      "test_lines": 21,
+      "categories_present": [
+        "boundary",
+        "empty"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 19,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "findZero"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 23,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "findZero"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 19,
+          "mutator": "MathMutator",
+          "description": "Replaced double multiplication with division",
+          "method": "findZero"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 25,
+          "mutator": "MathMutator",
+          "description": "Replaced double multiplication with division",
+          "method": "findZero"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 12,
+          "mutator": "MathMutator",
+          "description": "Replaced double addition with subtraction",
+          "method": "poly"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 11,
+          "mutator": "RemoveConditionalMutator_ORDER_ELSE",
+          "description": "removed conditional - replaced comparison check with false",
+          "method": "poly"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 14,
+          "mutator": "PrimitiveReturnsMutator",
+          "description": "replaced double return with 0.0d for Solution::poly",
+          "method": "poly"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 19: changed conditional boundary",
+          "line": 19,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "while (poly(xs, begin) * poly(xs, end) > 0) {",
+          "changed_line": "while (poly(xs, begin) * poly(xs, end) >= 0) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 23: changed conditional boundary",
+          "line": 23,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "while (end - begin > 1e-10) {",
+          "changed_line": "while (end - begin >= 1e-10) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 19: Replaced double multiplication with division",
+          "line": 19,
+          "mutator": "MathMutator",
+          "original_line": "while (poly(xs, begin) * poly(xs, end) > 0) {",
+          "changed_line": "while (poly(xs, begin) / poly(xs, end) > 0) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 25: Replaced double multiplication with division",
+          "line": 25,
+          "mutator": "MathMutator",
+          "original_line": "if (poly(xs, begin) * poly(xs, center) > 0) {",
+          "changed_line": "if (poly(xs, begin) / poly(xs, center) > 0) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 12: Replaced double addition with subtraction",
+          "line": 12,
+          "mutator": "MathMutator",
+          "original_line": "result += xs.get(i) * Math.pow(x, i);",
+          "changed_line": "result += xs.get(i) / Math.pow(x, i);",
+          "suite_accepts_it": false,
+          "timed_out": true
+        }
+      ],
+      "wrong_programs_built": 5,
+      "wrong_programs_accepted": 4
+    },
+    {
+      "task_id": "Java/33",
+      "method": "sortThird",
+      "suite_passes": true,
+      "mutants_total": 9,
+      "mutants_killed": 7,
+      "mutants_survived": 2,
+      "mutation_score": 0.7777777777777778,
+      "instructions_covered": 46,
+      "instructions_total": 46,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 4,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 4.0,
+      "test_lines": 14,
+      "categories_present": [
+        "boundary"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.14285714285714285,
+      "largest_collection": 8,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 7,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "sortThird"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 12,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "sortThird"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 7: changed conditional boundary",
+          "line": 7,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "for (int i = 0; i < l.size(); i += 3) {",
+          "changed_line": "for (int i = 0; i <= l.size(); i += 3) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        },
+        {
+          "label": "line 12: changed conditional boundary",
+          "line": 12,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "for (int i = 0; i < l.size(); i += 3) {",
+          "changed_line": "for (int i = 0; i <= l.size(); i += 3) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 2,
+      "wrong_programs_accepted": 2
+    },
+    {
+      "task_id": "Java/34",
+      "method": "unique",
+      "suite_passes": true,
+      "mutants_total": 2,
+      "mutants_killed": 1,
+      "mutants_survived": 1,
+      "mutation_score": 0.5,
+      "instructions_covered": 15,
+      "instructions_total": 15,
+      "instruction_coverage": 1.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "branch_coverage": 1.0,
+      "method_call_sites": 1,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 1.0,
+      "test_lines": 11,
+      "categories_present": [
+        "boundary",
+        "duplicate"
+      ],
+      "categories_missing": [
+        "empty",
+        "invalid",
+        "large",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 9,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 7,
+          "mutator": "VoidMethodCallMutator",
+          "description": "removed call to java/util/Collections::sort",
+          "method": "unique"
+        }
+      ],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/35",
+      "method": "maxElement",
+      "suite_passes": true,
+      "mutants_total": 1,
+      "mutants_killed": 1,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 8,
+      "instructions_total": 8,
+      "instruction_coverage": 1.0,
+      "branches_covered": 0,
+      "branches_total": 0,
+      "branch_coverage": 1.0,
+      "method_call_sites": 2,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 2.0,
+      "test_lines": 12,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "negative"
+      ],
+      "categories_missing": [
+        "empty",
+        "invalid",
+        "large",
+        "single"
+      ],
+      "category_coverage": 0.42857142857142855,
+      "largest_collection": 11,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/36",
+      "method": "fizzBuzz",
+      "suite_passes": true,
+      "mutants_total": 13,
+      "mutants_killed": 13,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 46,
+      "instructions_total": 46,
+      "instruction_coverage": 1.0,
+      "branches_covered": 10,
+      "branches_total": 10,
+      "branch_coverage": 1.0,
+      "method_call_sites": 8,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 8.0,
+      "test_lines": 18,
+      "categories_present": [
+        "boundary",
+        "large"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/37",
+      "method": "sortEven",
+      "suite_passes": true,
+      "mutants_total": 9,
+      "mutants_killed": 9,
+      "mutants_survived": 0,
+      "mutation_score": 1.0,
+      "instructions_covered": 46,
+      "instructions_total": 46,
+      "instruction_coverage": 1.0,
+      "branches_covered": 4,
+      "branches_total": 4,
+      "branch_coverage": 1.0,
+      "method_call_sites": 3,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 3.0,
+      "test_lines": 13,
+      "categories_present": [
+        "boundary",
+        "duplicate",
+        "negative"
+      ],
+      "categories_missing": [
+        "empty",
+        "invalid",
+        "large",
+        "single"
+      ],
+      "category_coverage": 0.42857142857142855,
+      "largest_collection": 11,
+      "surviving_mutants": [],
+      "wrong_programs": [],
+      "wrong_programs_built": 0,
+      "wrong_programs_accepted": 0
+    },
+    {
+      "task_id": "Java/38",
+      "method": "decodeCyclic",
+      "suite_passes": true,
+      "mutants_total": 11,
+      "mutants_killed": 8,
+      "mutants_survived": 3,
+      "mutation_score": 0.7272727272727273,
+      "instructions_covered": 69,
+      "instructions_total": 69,
+      "instruction_coverage": 1.0,
+      "branches_covered": 6,
+      "branches_total": 6,
+      "branch_coverage": 1.0,
+      "method_call_sites": 1,
+      "assertions": 1,
+      "calls_in_loop": true,
+      "call_sites_per_assertion": 1.0,
+      "test_lines": 21,
+      "categories_present": [
+        "boundary",
+        "large"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 11,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "encodeCyclic"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 16,
+          "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "description": "removed conditional - replaced equality check with false",
+          "method": "encodeCyclic"
+        },
+        {
+          "status": "SURVIVED",
+          "line": 15,
+          "mutator": "RemoveConditionalMutator_ORDER_ELSE",
+          "description": "removed conditional - replaced comparison check with false",
+          "method": "encodeCyclic"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 11: changed conditional boundary",
+          "line": 11,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "for (int i = 0; i < s.length(); i += 3) {",
+          "changed_line": "for (int i = 0; i <= s.length(); i += 3) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    },
+    {
+      "task_id": "Java/39",
+      "method": "primeFib",
+      "suite_passes": true,
+      "mutants_total": 18,
+      "mutants_killed": 17,
+      "mutants_survived": 1,
+      "mutation_score": 0.9444444444444444,
+      "instructions_covered": 55,
+      "instructions_total": 55,
+      "instruction_coverage": 1.0,
+      "branches_covered": 10,
+      "branches_total": 10,
+      "branch_coverage": 1.0,
+      "method_call_sites": 10,
+      "assertions": 1,
+      "calls_in_loop": false,
+      "call_sites_per_assertion": 10.0,
+      "test_lines": 20,
+      "categories_present": [
+        "boundary",
+        "large"
+      ],
+      "categories_missing": [
+        "duplicate",
+        "empty",
+        "invalid",
+        "negative",
+        "single"
+      ],
+      "category_coverage": 0.2857142857142857,
+      "largest_collection": 1,
+      "surviving_mutants": [
+        {
+          "status": "SURVIVED",
+          "line": 10,
+          "mutator": "ConditionalsBoundaryMutator",
+          "description": "changed conditional boundary",
+          "method": "primeFib"
+        }
+      ],
+      "wrong_programs": [
+        {
+          "label": "line 10: changed conditional boundary",
+          "line": 10,
+          "mutator": "ConditionalsBoundaryMutator",
+          "original_line": "for (int k = 2; k < Math.min(Math.sqrt(p) + 1, p - 1); k++) {",
+          "changed_line": "for (int k = 2; k <= Math.min(Math.sqrt(p) + 1, p - 1); k++) {",
+          "suite_accepts_it": true,
+          "timed_out": false
+        }
+      ],
+      "wrong_programs_built": 1,
+      "wrong_programs_accepted": 1
+    }
+  ]
+}

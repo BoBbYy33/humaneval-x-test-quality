@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How good are the tests in HumanEval-X?</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.6pt; line-height: 1.36;
+         color: #191919; margin: 0; }
+  h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 2pt; letter-spacing: -0.2pt; }
+  .sub { color: #666; font-size: 9.5pt; margin: 0 0 12pt; font-style: italic; }
+  h2 { font-size: 11pt; margin: 13pt 0 4pt; border-bottom: 0.7pt solid #d8d8d8; padding-bottom: 2pt; }
+  h3 { font-size: 10pt; margin: 9pt 0 2pt; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  code { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 8.8pt;
+         background: #f4f4f4; padding: 0 2px; border-radius: 2px; }
+  pre { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 8.3pt; background: #f7f7f7;
+        border-left: 2pt solid #257de0; padding: 5pt 7pt; margin: 5pt 0; line-height: 1.35;
+        overflow-wrap: break-word; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 5pt 0 7pt;
+          font-family: Helvetica, Arial, sans-serif; }
+  th { text-align: left; border-bottom: 0.8pt solid #999; padding: 3pt 5pt 3pt 0; font-weight: 600; }
+  td { padding: 2.5pt 5pt 2.5pt 0; border-bottom: 0.4pt solid #e8e8e8; vertical-align: top; }
+  td.n, th.n { text-align: right; padding-right: 10pt; font-variant-numeric: tabular-nums; }
+  .chart { margin: 7pt 0 3pt; text-align: center; page-break-inside: avoid; }
+  .chart svg { width: auto; max-width: 100%; max-height: 74mm; height: auto; }
+  .chart.short svg { max-height: 42mm; }
+  .caption { font-size: 8.5pt; color: #666; margin: 0 0 9pt; text-align: center; font-style: italic; }
+  .lead { background: #f4f8fe; border-left: 2.5pt solid #257de0; padding: 6pt 9pt; margin: 7pt 0; }
+  .lead p { margin: 0; }
+  ul { margin: 3pt 0 6pt; padding-left: 15pt; }
+  li { margin-bottom: 2.5pt; text-align: justify; }
+  .pagebreak { page-break-before: always; }
+  .cols { column-count: 2; column-gap: 7mm; }
+  .cols h2 { margin-top: 10pt; }
+  .cols h2:first-child { margin-top: 0; }
+  .chart, .caption { column-span: all; }
+  .lead { break-inside: avoid; }
+  pre { break-inside: avoid; }
+  table { break-inside: avoid; }
+  footer { margin-top: 12pt; padding-top: 5pt; border-top: 0.5pt solid #d8d8d8;
+           font-size: 8pt; color: #777; }
+</style>
+</head>
+<body>
+
+<h1>How good are the tests in HumanEval-X?</h1>
+<p class="sub">Measuring the test suites of a code-generation benchmark with mutation testing,
+coverage, and input-space analysis &middot; Introduction to Software Engineering, 2027A</p>
+
+<div class="cols">
+<h2>1. The problem</h2>
+<p>
+HumanEval-X is one of the standard benchmarks for AI code generation. A model is given a method
+signature and a docstring, writes an implementation, and is scored <em>correct</em> if the
+benchmark's own test suite accepts it. Every claim of the form "this model solves 78% of
+HumanEval" rests entirely on those suites. If a suite accepts a program that does not meet the
+specification, the benchmark reports a success that did not happen &mdash; and nothing in the
+usual pass@k number reveals it.
+</p>
+<p>
+We built a tool that measures the quality of those suites, and ran it over the first 40 Java
+problems. The suites turn out to be reasonable but systematically thin, and we confirmed
+<strong>19 wrong programs that HumanEval-X accepts as correct</strong>.
+</p>
+
+<h2>2. The tool</h2>
+<p>
+The tool is driven by a single command, <code>./run.sh</code>. For each problem it generates a
+self-contained Maven project holding the reference solution and the benchmark's own test code,
+then applies four techniques:
+</p>
+<table>
+  <tr><th style="width:21%">Technique</th><th style="width:25%">Implementation</th><th>What it answers</th></tr>
+  <tr><td><strong>Mutation testing</strong></td><td>PIT 1.17.4, <code>STRONGER</code> mutators</td>
+      <td>How many deliberately faulty versions of the solution does the suite detect?</td></tr>
+  <tr><td><strong>Coverage</strong></td><td>JaCoCo 0.8.12</td>
+      <td>Which statements and branches does the suite actually reach?</td></tr>
+  <tr><td><strong>Input-space analysis</strong></td><td>written for this project</td>
+      <td>Which categories of input (empty, single, boundary, duplicate, negative, large, invalid)
+          does the suite never try?</td></tr>
+  <tr><td><strong>Wrong-program check</strong></td><td>written for this project</td>
+      <td>Rebuilds each surviving mutant as a real source edit and runs the benchmark's own suite
+          against it.</td></tr>
+</table>
+<p>
+Two properties of the benchmark shaped the design. First, every problem defines a class
+<code>Solution</code> in the default package, so each problem needs its own project or the reports
+collide. Second &mdash; and this is a finding in itself &mdash; <strong>the benchmark's tests are not
+JUnit tests</strong>. Each <code>test</code> field is a <code>main</code> method that evaluates every
+case into one list of booleans and throws if any is false:
+</p>
+<pre>if (correct.contains(false)) { throw new AssertionError(); }</pre>
+<p>
+So a suite of twelve cases yields a single pass-or-fail verdict with no indication of which case
+failed. Across all 40 problems the assertion count is <strong>exactly one, every time</strong>. The
+tool wraps that <code>main</code> in a JUnit test so that JaCoCo and PIT, which are built to drive
+JUnit, can measure it.
+</p>
+
+<h2>3. Results</h2>
+<p>
+All 40 reference solutions pass their own suites, so every number below describes suites that the
+benchmark considers working. Mean mutation score is <strong>92.8%</strong>; mean branch coverage is
+<strong>97.7%</strong>, computed over the 34 solutions that contain a branch at all.
+</p>
+<div class="lead"><p>
+<strong>Coverage is not the signal.</strong> 30 of the 40 problems have 100% branch coverage. Nine
+of those 30 still fail to detect at least one mutant, and that is where the accepted wrong programs
+live. Branch coverage says the test <em>executed</em> the line; it never says the test would have
+noticed the line being wrong.
+</p></div>
+
+<p>
+The 32 surviving mutants are not spread evenly. Half of them (16) are
+<code>ConditionalsBoundaryMutator</code> &mdash; a comparison moved by one, <code>&lt;</code> to
+<code>&lt;=</code>. Another 7 remove a condition entirely, 4 change an arithmetic operator, and 3
+replace a returned primitive. The benchmark's suites are weakest in precisely the place where real
+programs are weakest: at the boundary.
+</p>
+
+{{chart:mutation_vs_coverage.svg}}
+<p class="caption">Figure 1 &mdash; The {{weak}} problems whose suite misses at least one mutant. Nine have
+complete branch coverage.</p>
+
+
+<h3>Wrong programs that the benchmark accepts</h3>
+<p>
+A surviving mutant is only a complaint about bytecode. To make it a result, the tool rewrites the
+mutation as a real source edit and runs the benchmark's unmodified suite against the rebuilt
+program. Of 20 such programs, <strong>19 were accepted</strong>. That ratio is high by construction
+&mdash; these were built from mutants already known to survive &mdash; and that is exactly its value:
+it shows the survivors are genuine faults rather than <em>equivalent mutants</em>, the standard
+objection to mutation scores. The one exception is instructive too: in <code>Java/32</code>, changing
+<code>*</code> to <code>/</code> makes the search loop run forever, and a program that never
+terminates is one the suite does reject.
+</p>
+
+<h2>4. Four problems in depth</h2>
+<p>
+We chose these four to span both difficulty and failure mode: a trivial problem, two easy ones, and
+the hardest in the sample. Three have perfect branch coverage, which is what makes them worth
+reading.
+</p>
+
+<h3>Java/34 &mdash; <code>unique</code>: the specification is not tested at all</h3>
+<p>
+The task is to "return sorted unique elements in a list". The entire suite is one case, and the
+surviving mutant deletes the sort:
+</p>
+<pre>result = new ArrayList&lt;&gt;(new HashSet&lt;&gt;(l));
+Collections.sort(result);   &lt;-- delete this line</pre>
+<p>
+We rebuilt and ran it: a version of <code>unique</code> that <strong>never sorts</strong> is accepted by
+HumanEval-X. The reason is that the one test input, <code>[5,3,5,2,3,3,9,0,123]</code>, consists of
+small non-negative integers, and <code>HashSet</code> happens to return those in ascending order, so
+the missing sort is invisible. The word "sorted" in the specification is, in effect, untested. A
+single negative number would have caught it: <code>unique([8, -13])</code> returns
+<code>[8, -13]</code> instead of <code>[-13, 8]</code>.
+</p>
+
+<h3>Java/0 &mdash; <code>hasCloseElements</code>: two accepted off-by-ones</h3>
+<p>
+100% statement and branch coverage, 85% mutation score, two accepted wrong programs:
+</p>
+<pre>for (int i = 0; i &lt; numbers.size(); i++)   ->   i &lt;= numbers.size()
+if (distance &lt; threshold)                  ->   distance &lt;= threshold</pre>
+<p>
+The second is not a typo but a different specification &mdash; "closer than the threshold" versus "no
+farther than the threshold" &mdash; and the benchmark cannot tell the two apart. No test ever places
+two elements <em>exactly</em> the threshold apart, which is the one input that distinguishes them.
+</p>
+
+<h3>Java/24 &mdash; <code>largestDivisor</code>: where coverage does complain</h3>
+<p>
+The only problem of the four whose branch coverage is below 100% (75%), and its mutation score is
+the second-lowest (67%). When a suite is thin enough, coverage notices; our point is not that
+coverage is useless, but that it goes quiet long before the suite is actually adequate.
+</p>
+
+<h3>Java/32 &mdash; <code>findZero</code>: the hardest problem, the weakest suite</h3>
+<p>
+Full branch coverage, 70% mutation score, four accepted wrong programs &mdash; including both loop
+conditions of the bisection search being relaxed from <code>&gt;</code> to <code>&gt;=</code>. This suite
+is also the only one in the sample that <em>generates</em> its cases, looping over 100 random
+polynomials with a fixed seed, and it still misses the most. Volume of test data is not the same as
+coverage of behaviour.
+</p>
+
+<h2>5. The input-space gap</h2>
+<p>
+The categories the suites never exercise are consistent enough to be a design flaw rather than an
+oversight:
+</p>
+
+{{shortchart:missing_categories.svg}}
+<p class="caption">Figure 2 &mdash; Categories of input that a suite never tries, out of 40 problems.</p>
+
+<p>
+<strong>Not one of the 40 suites passes an invalid or malformed input</strong>, and 36 never pass a
+negative number. This is a complaint mutation testing structurally cannot make: a category of input
+absent from every case cannot show up as a surviving mutant unless some existing line happens to
+depend on it. The two techniques are complementary, and <code>Java/34</code> is where they meet
+&mdash; the missing category (negative) is exactly the input that would have killed the surviving
+mutant.
+</p>
+
+<h2>6. Recommendations</h2>
+<ul>
+  <li><strong>Report mutation score alongside pass@k.</strong> It costs one PIT run per problem and
+      it is the only one of our measures that correlates with accepting wrong programs. Branch
+      coverage, at 97.7% mean, discriminates almost nothing.</li>
+  <li><strong>Add a boundary case wherever the solution contains a comparison.</strong> Half the
+      surviving mutants are a single moved comparison; one test at the exact boundary kills most of
+      them.</li>
+  <li><strong>Add one negative, one empty, and one single-element case per problem.</strong> These
+      are cheap, mechanical, and would have caught <code>Java/34</code> outright.</li>
+  <li><strong>Assert per case, not per suite.</strong> One assertion for a whole suite throws away
+      which case failed, and makes a partially-correct program indistinguishable from a completely
+      wrong one.</li>
+  <li><strong>Treat a surviving mutant as a missing test, not a curiosity.</strong> Our 20 rebuilt
+      programs are, directly, 20 test cases the benchmark should contain.</li>
+</ul>
+
+<h2>7. Threats to validity</h2>
+<ul>
+  <li><strong>Sample.</strong> 40 of 164 Java problems, taken in order rather than at random; the
+      tool runs all 164 with <code>./run.sh --all</code>. Java only &mdash; HumanEval-X's other
+      languages may differ.</li>
+  <li><strong>Small mutant counts.</strong> Some solutions are only a few lines and generate one or
+      two mutants, so their individual scores are noisy. <code>Java/34</code> scores 50% on a single
+      surviving mutant; the aggregate figures are more reliable than any single problem's.</li>
+  <li><strong>Wrong-program coverage.</strong> The rebuilder reproduces only boundary and arithmetic
+      mutators in source, so 20 of the 32 survivors were rebuilt. Survivors of other mutators &mdash;
+      including <code>Java/34</code>'s deleted sort, which we verified by hand &mdash; are not counted
+      in the 19.</li>
+  <li><strong>Input-space analysis is static.</strong> It recognises categories by pattern-matching
+      the literals in the test source, so it can miss a category supplied indirectly, and it counts
+      <em>call sites</em> rather than cases &mdash; a suite that generates cases in a loop, as
+      <code>Java/32</code> does, runs far more than it appears to.</li>
+  <li><strong>Branchless solutions.</strong> A solution with no branch is reported as fully covered;
+      those 6 problems are excluded from the mean branch coverage rather than counted as 100%.</li>
+</ul>
+
+</div>
+
+<footer>
+Measured on {{count}} problems from HumanEval-X (THUDM/humaneval-x, Java split,
+SHA-256 <code>{{sha}}</code>).
+Tooling: PIT 1.17.4, JaCoCo 0.8.12, JUnit 5.11.4, OpenJDK 21.
+Full data in <code>results/results.csv</code>; source and reproduction instructions in the repository.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Generated Maven projects, one per problem, and their build output
+work/
+target/
+
+# The dataset is downloaded on the first run, not kept in the repository
+data/*.jsonl
+
+__pycache__/
+*.pyc
+.DS_Store
+!.gitkeep
+
+# Generated from the .html sources by build_docs.py
+report/report.built.html
+slides/slides.built.html
