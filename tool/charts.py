@@ -210,7 +210,9 @@ def write_all(records, out_directory):
     if not records:
         return []
     charts = {
-        "mutation_vs_coverage.svg": mutation_vs_coverage(records),
+        # Sixty-odd rows will not fit on a page, so the figure shows the weakest end; the full
+        # table is results.csv
+        "mutation_vs_coverage.svg": mutation_vs_coverage(records, limit=12),
         # A shorter, thicker version that stays legible when projected on a slide
         "mutation_vs_coverage_top.svg": mutation_vs_coverage(records, limit=6, band=18),
         "mutation_score_distribution.svg": mutation_score_distribution(records),

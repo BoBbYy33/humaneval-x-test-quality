@@ -39,7 +39,7 @@ CSV_COLUMNS = [
     "instruction_coverage", "branch_coverage", "branches_total",
     "method_call_sites", "assertions", "calls_in_loop", "call_sites_per_assertion",
     "category_coverage", "categories_missing",
-    "wrong_programs_built", "wrong_programs_accepted",
+    "wrong_programs_built", "wrong_programs_accepted", "wrong_programs_proven",
 ]
 
 
@@ -70,6 +70,9 @@ def evaluate_one(problem, work_directory, build_wrong_programs=True):
         "wrong_programs": wrong,
         "wrong_programs_built": len(wrong),
         "wrong_programs_accepted": sum(1 for variant in wrong if variant["suite_accepts_it"]),
+        # Accepted AND shown to compute a different answer on some input: a real fault the
+        # benchmark misses, rather than an edit that left the behaviour alone
+        "wrong_programs_proven": sum(1 for variant in wrong if variant["proven_wrong"]),
     }
     return record
 
@@ -131,7 +134,7 @@ def main(argv=None):
         records.append(record)
         print(f"mutation {record['mutation_score']:.0%}, "
               f"branches {record['branch_coverage']:.0%}, "
-              f"{record['wrong_programs_accepted']} wrong program(s) accepted")
+              f"{record['wrong_programs_proven']} proven wrong program(s)")
 
     results = {
         "dataset": {"url": dataset.DATASET_URL, "sha256": digest, "problems": len(problems)},
@@ -171,6 +174,7 @@ def _print_summary(records, failures, out):
               f"{' '.join(record['categories_missing'])}")
 
     accepted = sum(record["wrong_programs_accepted"] for record in records)
+    proven = sum(record["wrong_programs_proven"] for record in records)
     # A solution with no branch at all is reported as fully covered, because there is
     # nothing there for a test to miss. Averaging those in would flatter the benchmark,
     # so the mean below is over the solutions that do branch.
@@ -184,7 +188,8 @@ def _print_summary(records, failures, out):
               f"  (over the {len(branching)} solutions that have a branch)")
     print(f"  {len(missed)} of the {len(full_coverage)} problems with full branch coverage "
           f"still miss at least one mutant")
-    print(f"  {accepted} wrong programs were built and accepted by the benchmark's own tests")
+    print(f"  {accepted} wrong programs were built and accepted by the benchmark's own tests,")
+    print(f"  of which {proven} are proven to compute a different answer on some input")
     if failures:
         print(f"  {len(failures)} problems could not be measured")
     print(f"\nwritten to {out}/results.csv, {out}/results.json and {out}/*.svg")

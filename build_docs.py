@@ -25,7 +25,7 @@ CHROME = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 
 # Each document, and how wide its charts should be drawn
 DOCUMENTS = {
-    "report": {"source": "report/report.html", "chart": 430, "shortchart": 360},
+    "report": {"source": "report/report.html", "chart": 420, "shortchart": 330},
     "slides": {"source": "slides/slides.html", "chart": 620, "shortchart": 380},
 }
 
@@ -35,6 +35,16 @@ def _chrome():
         if os.path.exists(candidate):
             return candidate
     return shutil.which("google-chrome") or shutil.which("chromium")
+
+
+def _trials():
+    """How many inputs the distinguishing search tries, read from the tool itself."""
+    sys.path.insert(0, os.path.join(ROOT, "tool"))
+    try:
+        import distinguish
+        return str(distinguish.TRIALS)
+    except Exception:
+        return "600"
 
 
 def _substitutions():
@@ -71,6 +81,7 @@ def _substitutions():
 
     return {
         "count": str(len(problems)),
+        "trials": _trials(),
         "sha": results["dataset"]["sha256"],
         "weak": str(sum(1 for p in problems if p["mutation_score"] < 1.0)),
         "mean_mutation": "%.1f%%" % (100 * mean(p["mutation_score"] for p in problems)),
@@ -90,11 +101,16 @@ def _substitutions():
                                       "NullReturnVals")),
         "wrong_built": str(sum(p["wrong_programs_built"] for p in problems)),
         "wrong_accepted": str(sum(p["wrong_programs_accepted"] for p in problems)),
+        "wrong_proven": str(sum(p.get("wrong_programs_proven", 0) for p in problems)),
+        "wrong_equivalent": str(sum(p["wrong_programs_accepted"] - p.get("wrong_programs_proven", 0)
+                                    for p in problems)),
+        "problems_with_proven": str(sum(1 for p in problems if p.get("wrong_programs_proven", 0))),
         "missing_invalid": str(missing["invalid"]),
         "missing_negative": str(missing["negative"]),
         "missing_boundary": str(missing["boundary"]),
         "missing_empty": str(missing["empty"]),
         "suites_passing": str(sum(1 for p in problems if p["suite_passes"])),
+        "lowest_mutation": "%.0f%%" % (100 * min(p["mutation_score"] for p in problems)),
     }
 
 

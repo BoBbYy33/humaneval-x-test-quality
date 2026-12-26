@@ -9,6 +9,7 @@ that HumanEval-X would count as a correct answer even though it is not the refer
 
 import os
 
+import distinguish
 import measure
 import project
 
@@ -80,10 +81,18 @@ def variants_from(problem, survivors):
 
 
 def check(problem, survivors, work_directory):
-    """Builds each wrong program and reports whether the benchmark's suite accepts it.
+    """Builds each wrong program, then asks two separate questions about it.
 
-    A variant that passes is the evidence the project asks for: the benchmark would mark
-    this program correct.
+    First, does the benchmark's suite accept it? Second - and this is the one that matters -
+    is it actually a different program? A mutant the suite accepts is only evidence of a weak
+    test if the edit changed the behaviour at all. Plenty do not: in Java/0, widening the outer
+    loop to `i <= numbers.size()` runs one extra iteration whose inner loop body never executes,
+    so the program computes exactly the same answers. Counting that as a fault the benchmark
+    missed would be wrong.
+
+    So each accepted variant goes to distinguish.search, which hunts for an input where the
+    variant and the reference disagree. A variant with such an input is a proven fault, and the
+    input is precisely the test case the benchmark is missing.
     """
     results = []
     for number, variant in enumerate(variants_from(problem, survivors)):
@@ -100,7 +109,16 @@ def check(problem, survivors, work_directory):
         except measure.MavenError:
             # A variant that does not compile is not a counter-example
             continue
-        results.append({key: variant[key] for key in
-                        ("label", "line", "mutator", "original_line", "changed_line")}
-                       | {"suite_accepts_it": accepted, "timed_out": timed_out})
+        record = {key: variant[key] for key in
+                  ("label", "line", "mutator", "original_line", "changed_line")}
+        record |= {"suite_accepts_it": accepted, "timed_out": timed_out,
+                   "distinguishing_input": None, "proven_wrong": False}
+        if accepted:
+            difference = distinguish.search(
+                problem, project.solution_source(problem), variant["source"],
+                os.path.join(directory, "differ"))
+            if difference:
+                record["distinguishing_input"] = difference
+                record["proven_wrong"] = True
+        results.append(record)
     return results

@@ -1,41 +1,165 @@
-task_id,method,suite_passes,mutation_score,mutants_total,mutants_killed,mutants_survived,instruction_coverage,branch_coverage,branches_total,method_call_sites,assertions,calls_in_loop,call_sites_per_assertion,category_coverage,categories_missing,wrong_programs_built,wrong_programs_accepted
-Java/0,hasCloseElements,True,0.8462,13,11,2,1.0000,1.0000,6,7,1,False,7.0000,0.1429,boundary empty invalid large negative single,2,2
-Java/1,separateParenGroups,True,1.0000,10,10,0,1.0000,1.0000,8,4,1,False,4.0000,0.2857,boundary duplicate empty invalid negative,0,0
-Java/2,truncateNumber,True,1.0000,2,2,0,1.0000,1.0000,0,3,1,False,3.0000,0.0000,boundary duplicate empty invalid large negative single,0,0
-Java/3,belowZero,True,1.0000,6,6,0,1.0000,1.0000,4,6,1,False,6.0000,0.5714,invalid large single,0,0
-Java/4,meanAbsoluteDeviation,True,1.0000,6,6,0,1.0000,1.0000,4,3,1,False,3.0000,0.0000,boundary duplicate empty invalid large negative single,0,0
-Java/5,intersperse,True,1.0000,8,8,0,1.0000,1.0000,4,3,1,False,3.0000,0.2857,boundary invalid large negative single,0,0
-Java/6,parseNestedParens,True,0.7500,8,6,2,1.0000,0.8750,8,3,1,False,3.0000,0.5714,empty invalid negative,1,1
-Java/7,filterBySubstring,True,1.0000,3,3,0,1.0000,1.0000,4,4,1,False,4.0000,0.2857,boundary invalid large negative single,0,0
-Java/8,sumProduct,True,1.0000,3,3,0,1.0000,1.0000,2,5,1,False,5.0000,0.5714,invalid large negative,0,0
-Java/9,rollingMax,True,0.8000,10,8,2,1.0000,1.0000,6,4,1,False,4.0000,0.4286,invalid large negative single,1,1
-Java/10,makePalindrome,True,0.8750,16,14,2,1.0000,1.0000,8,5,1,False,5.0000,0.2857,boundary duplicate invalid large negative,1,1
-Java/11,stringXor,True,1.0000,6,6,0,1.0000,1.0000,4,3,1,False,3.0000,0.1429,boundary duplicate empty invalid large negative,0,0
-Java/12,longest,True,1.0000,6,6,0,1.0000,1.0000,6,3,1,False,3.0000,0.2857,boundary duplicate invalid large negative,0,0
-Java/13,greatestCommonDivisor,True,0.8125,16,13,3,0.9394,0.8750,8,4,1,False,4.0000,0.1429,duplicate empty invalid large negative single,1,1
-Java/14,allPrefixes,True,1.0000,4,4,0,1.0000,1.0000,2,3,1,False,3.0000,0.2857,boundary duplicate invalid large negative,0,0
-Java/15,stringSequence,True,1.0000,4,4,0,1.0000,1.0000,2,3,1,False,3.0000,0.4286,duplicate empty invalid negative,0,0
-Java/16,countDistinctCharacters,True,1.0000,1,1,0,1.0000,1.0000,2,5,1,False,5.0000,0.2857,duplicate invalid large negative single,0,0
-Java/17,parseMusic,True,1.0000,2,2,0,1.0000,1.0000,6,5,1,False,5.0000,0.5714,invalid negative single,0,0
-Java/18,howManyTimes,True,1.0000,10,10,0,1.0000,1.0000,4,4,1,False,4.0000,0.4286,duplicate invalid large negative,0,0
-Java/19,sortNumbers,True,1.0000,4,4,0,0.8024,0.7308,26,4,1,False,4.0000,0.2857,boundary duplicate invalid negative single,0,0
-Java/20,findClosestElements,True,0.8125,16,13,3,1.0000,1.0000,6,5,1,False,5.0000,0.1429,boundary empty invalid large negative single,3,3
-Java/21,rescaleToUnit,True,1.0000,4,4,0,1.0000,1.0000,2,5,1,False,5.0000,0.0000,boundary duplicate empty invalid large negative single,0,0
-Java/22,filterIntergers,True,1.0000,3,3,0,1.0000,1.0000,4,3,1,False,3.0000,0.2857,boundary invalid large negative single,0,0
-Java/23,strlen,True,1.0000,1,1,0,1.0000,1.0000,0,3,1,False,3.0000,0.4286,duplicate invalid large negative,0,0
-Java/24,largestDivisor,True,0.6667,9,6,3,0.8947,0.7500,4,5,1,False,5.0000,0.1429,duplicate empty invalid large negative single,1,1
-Java/25,factorize,True,1.0000,7,7,0,1.0000,1.0000,4,8,1,False,8.0000,0.2857,boundary empty invalid large negative,0,0
-Java/26,removeDuplicates,True,1.0000,5,5,0,1.0000,1.0000,4,3,1,False,3.0000,0.4286,invalid large negative single,0,0
-Java/27,flipCase,True,1.0000,6,6,0,1.0000,1.0000,4,3,1,False,3.0000,0.2857,boundary duplicate invalid negative single,0,0
-Java/28,concatenate,True,1.0000,1,1,0,1.0000,1.0000,0,3,1,False,3.0000,0.2857,boundary duplicate invalid large negative,0,0
-Java/29,filterByPrefix,True,1.0000,3,3,0,1.0000,1.0000,0,2,1,False,2.0000,0.2857,boundary invalid large negative single,0,0
-Java/30,getPositive,True,1.0000,5,5,0,1.0000,1.0000,2,4,1,False,4.0000,0.5714,invalid large single,0,0
-Java/31,isPrime,True,0.9167,12,11,1,1.0000,1.0000,6,13,1,False,13.0000,0.2857,duplicate empty invalid negative single,1,1
-Java/32,findZero,True,0.6957,23,16,7,1.0000,1.0000,8,1,1,True,1.0000,0.2857,duplicate invalid large negative single,5,4
-Java/33,sortThird,True,0.7778,9,7,2,1.0000,1.0000,4,4,1,False,4.0000,0.1429,duplicate empty invalid large negative single,2,2
-Java/34,unique,True,0.5000,2,1,1,1.0000,1.0000,0,1,1,False,1.0000,0.2857,empty invalid large negative single,0,0
-Java/35,maxElement,True,1.0000,1,1,0,1.0000,1.0000,0,2,1,False,2.0000,0.4286,empty invalid large single,0,0
-Java/36,fizzBuzz,True,1.0000,13,13,0,1.0000,1.0000,10,8,1,False,8.0000,0.2857,duplicate empty invalid negative single,0,0
-Java/37,sortEven,True,1.0000,9,9,0,1.0000,1.0000,4,3,1,False,3.0000,0.4286,empty invalid large single,0,0
-Java/38,decodeCyclic,True,0.7273,11,8,3,1.0000,1.0000,6,1,1,True,1.0000,0.2857,duplicate empty invalid negative single,1,1
-Java/39,primeFib,True,0.9444,18,17,1,1.0000,1.0000,10,10,1,False,10.0000,0.2857,duplicate empty invalid negative single,1,1
+task_id,method,suite_passes,mutation_score,mutants_total,mutants_killed,mutants_survived,instruction_coverage,branch_coverage,branches_total,method_call_sites,assertions,calls_in_loop,call_sites_per_assertion,category_coverage,categories_missing,wrong_programs_built,wrong_programs_accepted,wrong_programs_proven
+Java/0,hasCloseElements,True,0.8462,13,11,2,1.0000,1.0000,6,7,1,False,7.0000,0.1429,boundary empty invalid large negative single,2,2,1
+Java/1,separateParenGroups,True,1.0000,10,10,0,1.0000,1.0000,8,4,1,False,4.0000,0.2857,boundary duplicate empty invalid negative,0,0,0
+Java/2,truncateNumber,True,1.0000,2,2,0,1.0000,1.0000,0,3,1,False,3.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/3,belowZero,True,1.0000,6,6,0,1.0000,1.0000,4,6,1,False,6.0000,0.5714,invalid large single,0,0,0
+Java/4,meanAbsoluteDeviation,True,1.0000,6,6,0,1.0000,1.0000,4,3,1,False,3.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/5,intersperse,True,1.0000,8,8,0,1.0000,1.0000,4,3,1,False,3.0000,0.2857,boundary invalid large negative single,0,0,0
+Java/6,parseNestedParens,True,0.7500,8,6,2,1.0000,0.8750,8,3,1,False,3.0000,0.5714,empty invalid negative,1,1,1
+Java/7,filterBySubstring,True,1.0000,3,3,0,1.0000,1.0000,4,4,1,False,4.0000,0.2857,boundary invalid large negative single,0,0,0
+Java/8,sumProduct,True,1.0000,3,3,0,1.0000,1.0000,2,5,1,False,5.0000,0.5714,invalid large negative,0,0,0
+Java/9,rollingMax,True,0.8000,10,8,2,1.0000,1.0000,6,4,1,False,4.0000,0.4286,invalid large negative single,1,1,0
+Java/10,makePalindrome,True,0.8750,16,14,2,1.0000,1.0000,8,5,1,False,5.0000,0.2857,boundary duplicate invalid large negative,1,1,0
+Java/11,stringXor,True,1.0000,6,6,0,1.0000,1.0000,4,3,1,False,3.0000,0.1429,boundary duplicate empty invalid large negative,0,0,0
+Java/12,longest,True,1.0000,6,6,0,1.0000,1.0000,6,3,1,False,3.0000,0.2857,boundary duplicate invalid large negative,0,0,0
+Java/13,greatestCommonDivisor,True,0.8125,16,13,3,0.9394,0.8750,8,4,1,False,4.0000,0.1429,duplicate empty invalid large negative single,1,1,0
+Java/14,allPrefixes,True,1.0000,4,4,0,1.0000,1.0000,2,3,1,False,3.0000,0.2857,boundary duplicate invalid large negative,0,0,0
+Java/15,stringSequence,True,1.0000,4,4,0,1.0000,1.0000,2,3,1,False,3.0000,0.4286,duplicate empty invalid negative,0,0,0
+Java/16,countDistinctCharacters,True,1.0000,1,1,0,1.0000,1.0000,2,5,1,False,5.0000,0.2857,duplicate invalid large negative single,0,0,0
+Java/17,parseMusic,True,1.0000,2,2,0,1.0000,1.0000,6,5,1,False,5.0000,0.5714,invalid negative single,0,0,0
+Java/18,howManyTimes,True,1.0000,10,10,0,1.0000,1.0000,4,4,1,False,4.0000,0.4286,duplicate invalid large negative,0,0,0
+Java/19,sortNumbers,True,1.0000,4,4,0,0.8024,0.7308,26,4,1,False,4.0000,0.2857,boundary duplicate invalid negative single,0,0,0
+Java/20,findClosestElements,True,0.8125,16,13,3,1.0000,1.0000,6,5,1,False,5.0000,0.1429,boundary empty invalid large negative single,3,3,2
+Java/21,rescaleToUnit,True,1.0000,4,4,0,1.0000,1.0000,2,5,1,False,5.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/22,filterIntergers,True,1.0000,3,3,0,1.0000,1.0000,4,3,1,False,3.0000,0.2857,boundary invalid large negative single,0,0,0
+Java/23,strlen,True,1.0000,1,1,0,1.0000,1.0000,0,3,1,False,3.0000,0.4286,duplicate invalid large negative,0,0,0
+Java/24,largestDivisor,True,0.6667,9,6,3,0.8947,0.7500,4,5,1,False,5.0000,0.1429,duplicate empty invalid large negative single,1,1,1
+Java/25,factorize,True,1.0000,7,7,0,1.0000,1.0000,4,8,1,False,8.0000,0.2857,boundary empty invalid large negative,0,0,0
+Java/26,removeDuplicates,True,1.0000,5,5,0,1.0000,1.0000,4,3,1,False,3.0000,0.4286,invalid large negative single,0,0,0
+Java/27,flipCase,True,1.0000,6,6,0,1.0000,1.0000,4,3,1,False,3.0000,0.2857,boundary duplicate invalid negative single,0,0,0
+Java/28,concatenate,True,1.0000,1,1,0,1.0000,1.0000,0,3,1,False,3.0000,0.2857,boundary duplicate invalid large negative,0,0,0
+Java/29,filterByPrefix,True,1.0000,3,3,0,1.0000,1.0000,0,2,1,False,2.0000,0.2857,boundary invalid large negative single,0,0,0
+Java/30,getPositive,True,1.0000,5,5,0,1.0000,1.0000,2,4,1,False,4.0000,0.5714,invalid large single,0,0,0
+Java/31,isPrime,True,0.9167,12,11,1,1.0000,1.0000,6,13,1,False,13.0000,0.2857,duplicate empty invalid negative single,1,1,1
+Java/32,findZero,True,0.6957,23,16,7,1.0000,1.0000,8,1,1,True,1.0000,0.2857,duplicate invalid large negative single,5,4,0
+Java/33,sortThird,True,0.7778,9,7,2,1.0000,1.0000,4,4,1,False,4.0000,0.1429,duplicate empty invalid large negative single,2,2,2
+Java/34,unique,True,0.5000,2,1,1,1.0000,1.0000,0,1,1,False,1.0000,0.2857,empty invalid large negative single,0,0,0
+Java/35,maxElement,True,1.0000,1,1,0,1.0000,1.0000,0,2,1,False,2.0000,0.4286,empty invalid large single,0,0,0
+Java/36,fizzBuzz,True,1.0000,13,13,0,1.0000,1.0000,10,8,1,False,8.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/37,sortEven,True,1.0000,9,9,0,1.0000,1.0000,4,3,1,False,3.0000,0.4286,empty invalid large single,0,0,0
+Java/38,decodeCyclic,True,0.7273,11,8,3,1.0000,1.0000,6,1,1,True,1.0000,0.2857,duplicate empty invalid negative single,1,1,0
+Java/39,primeFib,True,0.9444,18,17,1,1.0000,1.0000,10,10,1,False,10.0000,0.2857,duplicate empty invalid negative single,1,1,0
+Java/40,triplesSumToZero,True,0.8235,17,14,3,1.0000,1.0000,8,9,1,False,9.0000,0.5714,empty invalid large,3,3,1
+Java/41,carRaceCollision,True,1.0000,2,2,0,1.0000,1.0000,0,5,1,False,5.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/42,incrList,True,1.0000,3,3,0,1.0000,1.0000,0,3,1,False,3.0000,0.4286,invalid large negative single,0,0,0
+Java/43,pairsSumToZero,True,0.9167,12,11,1,1.0000,1.0000,6,9,1,False,9.0000,0.5714,empty invalid large,1,1,0
+Java/44,changeBase,True,1.0000,6,6,0,1.0000,1.0000,2,7,2,True,3.5000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/45,triangleArea,True,1.0000,3,3,0,1.0000,1.0000,0,3,1,False,3.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/46,fib4,True,0.7273,11,8,3,0.9250,0.7500,4,4,1,False,4.0000,0.0000,boundary duplicate empty invalid large negative single,1,1,1
+Java/47,median,True,1.0000,12,12,0,1.0000,1.0000,2,4,1,False,4.0000,0.5714,duplicate empty invalid,0,0,0
+Java/48,isPalindrome,True,1.0000,9,9,0,1.0000,1.0000,4,7,1,False,7.0000,0.1429,boundary duplicate invalid large negative single,0,0,0
+Java/49,modp,True,1.0000,6,6,0,1.0000,1.0000,2,7,1,False,7.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/50,decodeShift,True,1.0000,10,10,0,1.0000,1.0000,4,1,1,True,1.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/51,removeVowels,True,1.0000,3,3,0,1.0000,1.0000,4,7,1,False,7.0000,0.1429,boundary duplicate invalid large negative single,0,0,0
+Java/52,belowThreshold,True,1.0000,5,5,0,1.0000,1.0000,4,6,1,False,6.0000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/53,add,True,1.0000,2,2,0,1.0000,1.0000,0,6,2,True,3.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/54,sameChars,True,1.0000,2,2,0,1.0000,1.0000,4,7,1,False,7.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/55,fib,True,1.0000,9,9,0,1.0000,1.0000,4,5,1,False,5.0000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/56,correctBracketing,True,1.0000,11,11,0,1.0000,1.0000,8,12,1,False,12.0000,0.2857,boundary duplicate empty invalid negative,0,0,0
+Java/57,monotonic,True,1.0000,7,7,0,1.0000,1.0000,4,8,1,False,8.0000,0.4286,empty invalid large single,0,0,0
+Java/58,common,True,0.5000,2,1,1,1.0000,1.0000,0,4,1,False,4.0000,0.4286,invalid large negative single,0,0,0
+Java/59,largestPrimeFactor,True,0.7895,19,15,4,0.9787,0.9167,12,5,1,False,5.0000,0.1429,boundary duplicate empty invalid negative single,3,3,2
+Java/60,sumToN,True,1.0000,5,5,0,1.0000,1.0000,2,5,1,False,5.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/61,correctBracketing,True,1.0000,11,11,0,1.0000,1.0000,8,12,1,False,12.0000,0.2857,boundary duplicate empty invalid negative,0,0,0
+Java/62,derivative,True,1.0000,5,5,0,1.0000,1.0000,2,5,1,False,5.0000,0.5714,invalid large negative,0,0,0
+Java/63,fibfib,True,1.0000,13,13,0,1.0000,1.0000,6,7,1,False,7.0000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/64,vowelsCount,True,1.0000,11,11,0,1.0000,1.0000,8,7,1,False,7.0000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/65,circularShift,True,1.0000,7,7,0,1.0000,1.0000,2,5,1,False,5.0000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/66,digitSum,True,1.0000,4,4,0,1.0000,1.0000,4,8,1,False,8.0000,0.2857,duplicate invalid large negative single,0,0,0
+Java/67,fruitDistribution,True,1.0000,2,2,0,1.0000,1.0000,2,7,1,False,7.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/68,pluck,True,0.8667,15,13,2,1.0000,1.0000,10,8,1,False,8.0000,0.4286,invalid large negative single,0,0,0
+Java/69,search,True,1.0000,9,9,0,1.0000,1.0000,6,25,1,False,25.0000,0.7143,empty invalid,0,0,0
+Java/70,strangeSortList,True,1.0000,8,8,0,1.0000,1.0000,6,9,1,False,9.0000,0.8571,invalid,0,0,0
+Java/71,triangleArea,True,0.8800,25,22,3,1.0000,0.8333,6,9,1,False,9.0000,0.2857,duplicate empty invalid large single,1,0,0
+Java/72,willItFly,True,0.9286,14,13,1,1.0000,1.0000,6,6,1,False,6.0000,0.4286,empty invalid large negative,1,1,0
+Java/73,smallestChange,True,1.0000,10,10,0,1.0000,1.0000,4,8,1,False,8.0000,0.4286,empty invalid large negative,0,0,0
+Java/74,totalMatch,True,1.0000,7,7,0,1.0000,1.0000,6,9,1,False,9.0000,0.4286,boundary invalid large negative,0,0,0
+Java/75,isMultiplyPrime,True,0.8095,21,17,4,1.0000,1.0000,14,10,1,False,10.0000,0.0000,boundary duplicate empty invalid large negative single,3,3,0
+Java/76,isSimplePower,True,1.0000,12,12,0,1.0000,1.0000,8,16,1,False,16.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/77,iscube,True,1.0000,3,3,0,1.0000,1.0000,2,8,1,False,8.0000,0.4286,duplicate empty invalid single,0,0,0
+Java/78,hexKey,True,1.0000,4,4,0,1.0000,1.0000,4,7,1,False,7.0000,0.4286,duplicate invalid negative single,0,0,0
+Java/79,decimalToBinary,True,1.0000,1,1,0,1.0000,1.0000,0,4,1,False,4.0000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/80,isHappy,True,0.9500,20,19,1,1.0000,1.0000,10,8,1,False,8.0000,0.1429,boundary duplicate empty invalid large negative,0,0,0
+Java/81,numericalLetterGrade,True,0.8056,36,29,7,0.8872,0.8846,26,6,1,False,6.0000,0.1429,boundary duplicate empty invalid large negative,4,4,0
+Java/82,primeLength,True,1.0000,13,13,0,1.0000,1.0000,8,16,1,False,16.0000,0.2857,boundary duplicate invalid large negative,0,0,0
+Java/83,startsOneEnds,True,1.0000,6,6,0,1.0000,1.0000,2,5,1,False,5.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/84,solve,True,1.0000,3,3,0,1.0000,1.0000,2,5,1,False,5.0000,0.2857,boundary duplicate empty invalid negative,0,0,0
+Java/85,add,True,0.8750,8,7,1,1.0000,1.0000,4,4,1,False,4.0000,0.2857,empty invalid large negative single,1,1,1
+Java/86,antiShuffle,True,1.0000,2,2,0,1.0000,1.0000,2,7,1,False,7.0000,0.2857,boundary duplicate invalid negative single,0,0,0
+Java/87,getRow,True,1.0000,10,10,0,1.0000,1.0000,6,6,1,False,6.0000,0.5714,invalid large negative,0,0,0
+Java/88,sortArray,True,0.9091,11,10,1,1.0000,1.0000,4,7,1,False,7.0000,0.4286,duplicate invalid large negative,0,0,0
+Java/89,encrypt,True,0.8571,7,6,1,0.9167,0.7500,4,8,1,False,8.0000,0.2857,boundary duplicate empty invalid negative,0,0,0
+Java/90,nextSmallest,True,1.0000,5,5,0,1.0000,1.0000,2,7,1,False,7.0000,0.5714,invalid large single,0,0,0
+Java/91,isBored,True,1.0000,4,4,0,1.0000,1.0000,4,6,1,False,6.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/92,anyInt,True,0.8824,17,15,2,1.0000,0.8333,12,10,1,False,10.0000,0.2857,duplicate empty invalid large single,0,0,0
+Java/93,encode,True,0.8824,17,15,2,1.0000,1.0000,10,5,1,False,5.0000,0.1429,boundary duplicate empty invalid negative single,1,0,0
+Java/94,skjkasdkd,True,0.8235,17,14,3,1.0000,1.0000,14,9,1,False,9.0000,0.5714,empty invalid negative,2,2,0
+Java/95,checkDictCase,True,0.8214,28,23,5,0.9646,0.9333,30,7,1,False,7.0000,0.1429,boundary duplicate empty invalid large negative,0,0,0
+Java/96,countUpTo,True,1.0000,12,12,0,1.0000,1.0000,8,10,1,False,10.0000,0.4286,duplicate invalid negative single,0,0,0
+Java/97,multiply,True,1.0000,4,4,0,1.0000,1.0000,0,8,1,False,8.0000,0.4286,duplicate empty invalid single,0,0,0
+Java/98,countUpper,True,1.0000,7,7,0,1.0000,1.0000,4,7,1,False,7.0000,0.4286,duplicate invalid large negative,0,0,0
+Java/99,countUpper,True,0.6250,16,10,6,0.8571,0.8000,10,5,1,False,5.0000,0.4286,duplicate empty invalid large,3,3,1
+Java/100,makeAPile,True,1.0000,5,5,0,1.0000,1.0000,2,5,1,False,5.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/101,wordStrings,True,1.0000,5,5,0,1.0000,1.0000,6,6,1,False,6.0000,0.2857,boundary duplicate invalid negative single,0,0,0
+Java/102,chooseNum,True,1.0000,13,13,0,1.0000,1.0000,6,8,1,False,8.0000,0.4286,duplicate empty invalid single,0,0,0
+Java/103,roundedAvg,True,1.0000,7,7,0,1.0000,1.0000,2,12,1,False,12.0000,0.2857,duplicate empty invalid large single,0,0,0
+Java/104,uniqueDigits,True,0.8750,8,7,1,1.0000,1.0000,8,4,1,False,4.0000,0.4286,duplicate invalid negative single,1,1,0
+Java/105,byLength,True,0.7778,9,7,2,0.8765,0.8125,16,5,1,False,5.0000,0.7143,invalid large,0,0,0
+Java/106,f,True,1.0000,15,15,0,1.0000,1.0000,8,4,1,False,4.0000,0.2857,duplicate empty invalid large negative,0,0,0
+Java/107,evenOddPalindrome,True,1.0000,11,11,0,1.0000,1.0000,6,8,1,False,8.0000,0.1429,duplicate empty invalid large negative single,0,0,0
+Java/108,countNums,True,0.7273,11,8,3,1.0000,1.0000,8,8,1,False,8.0000,0.7143,invalid large,2,2,0
+Java/109,moveOneBall,True,1.0000,11,11,0,1.0000,1.0000,6,5,1,False,5.0000,0.2857,duplicate invalid large negative single,0,0,0
+Java/110,exchange,True,1.0000,13,13,0,1.0000,1.0000,10,7,1,False,7.0000,0.2857,empty invalid large negative single,0,0,0
+Java/111,histogram,True,0.7273,11,8,3,1.0000,1.0000,12,8,1,False,8.0000,0.4286,duplicate invalid large negative,2,2,0
+Java/112,reverseDelete,True,1.0000,3,3,0,1.0000,1.0000,4,9,1,False,9.0000,0.2857,boundary duplicate invalid large negative,0,0,0
+Java/113,oddCount,True,0.8333,6,5,1,1.0000,1.0000,6,3,1,False,3.0000,0.4286,boundary empty invalid negative,1,1,1
+Java/114,minSubArraySum,True,0.7500,8,6,2,1.0000,1.0000,6,12,1,False,12.0000,0.7143,empty invalid,2,2,0
+Java/115,maxFill,True,1.0000,3,3,0,1.0000,1.0000,2,5,1,False,5.0000,0.2857,empty invalid large negative single,0,0,0
+Java/116,sortArray,True,1.0000,2,2,0,1.0000,1.0000,0,8,1,False,8.0000,0.5714,invalid large single,0,0,0
+Java/117,selectWords,True,1.0000,6,6,0,1.0000,1.0000,8,7,1,False,7.0000,0.5714,duplicate invalid negative,0,0,0
+Java/118,getClosestVowel,True,0.8750,16,14,2,1.0000,1.0000,10,13,1,False,13.0000,0.2857,boundary duplicate invalid large negative,0,0,0
+Java/119,matchParens,True,1.0000,11,11,0,1.0000,1.0000,10,10,1,False,10.0000,0.1429,boundary duplicate empty invalid large negative,0,0,0
+Java/120,maximum,True,0.8000,5,4,1,0.9130,0.5000,2,10,1,False,10.0000,0.5714,empty invalid large,0,0,0
+Java/121,solution,True,1.0000,8,8,0,1.0000,1.0000,4,7,1,False,7.0000,0.2857,empty invalid large negative single,0,0,0
+Java/122,addElements,True,1.0000,5,5,0,1.0000,1.0000,2,5,1,False,5.0000,0.5714,duplicate empty invalid,0,0,0
+Java/123,getOddCollatz,True,1.0000,14,14,0,1.0000,1.0000,8,4,1,False,4.0000,0.2857,duplicate empty invalid large negative,0,0,0
+Java/124,validDate,True,0.4375,48,21,27,0.9274,0.7059,34,16,1,False,16.0000,0.1429,boundary duplicate invalid large negative single,4,2,0
+Java/125,splitWords,True,0.8571,14,12,2,1.0000,1.0000,10,8,1,False,8.0000,0.4286,duplicate invalid large negative,1,1,0
+Java/126,isSorted,True,0.8750,16,14,2,1.0000,1.0000,8,13,1,False,13.0000,0.5714,invalid large negative,1,1,1
+Java/127,intersection,True,0.4737,19,9,10,0.7500,0.5000,10,8,1,False,8.0000,0.4286,empty invalid large single,1,1,1
+Java/128,prodSigns,True,0.9286,14,13,1,1.0000,1.0000,6,8,1,False,8.0000,0.5714,invalid large single,1,1,0
+Java/129,minPath,True,0.9333,30,28,2,1.0000,1.0000,18,11,1,False,11.0000,0.4286,empty invalid large negative,1,1,0
+Java/130,tri,True,1.0000,17,17,0,1.0000,1.0000,6,10,1,False,10.0000,0.5714,empty invalid negative,0,0,0
+Java/131,digits,True,0.7778,9,7,2,0.9556,0.8333,6,6,1,False,6.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/132,isNested,True,0.9412,17,16,1,1.0000,1.0000,12,14,1,False,14.0000,0.1429,boundary duplicate invalid large negative single,1,0,0
+Java/133,sumSquares,True,1.0000,4,4,0,1.0000,1.0000,0,12,1,False,12.0000,0.7143,empty invalid,0,0,0
+Java/134,checkIfLastCharIsALetter,True,1.0000,6,6,0,1.0000,1.0000,4,10,1,False,10.0000,0.2857,boundary duplicate invalid large negative,0,0,0
+Java/135,canArrange,True,0.8750,8,7,1,1.0000,1.0000,4,5,1,False,5.0000,0.4286,duplicate invalid large single,1,1,1
+Java/136,largestSmallestIntegers,True,1.0000,15,15,0,1.0000,1.0000,8,11,1,False,11.0000,0.7143,invalid large,0,0,0
+Java/137,compareOne,True,0.5714,21,12,9,0.9012,0.7500,16,8,1,False,8.0000,0.2857,duplicate empty invalid large negative,3,3,0
+Java/138,isEqualToSumEven,True,1.0000,7,7,0,1.0000,1.0000,4,8,1,False,8.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/139,specialFactorial,True,1.0000,6,6,0,1.0000,1.0000,2,4,1,False,4.0000,0.2857,duplicate empty invalid negative single,0,0,0
+Java/140,fixSpaces,True,0.7037,27,19,8,0.9425,0.9167,12,5,1,False,5.0000,0.1429,boundary duplicate empty invalid negative single,5,5,1
+Java/141,filenameCheck,True,0.9333,15,14,1,1.0000,0.9000,10,24,1,False,24.0000,0.1429,boundary duplicate empty invalid negative single,0,0,0
+Java/142,sumSquares,True,1.0000,11,11,0,1.0000,1.0000,6,11,1,False,11.0000,0.8571,invalid,0,0,0
+Java/143,wordsInSentence,True,1.0000,11,11,0,1.0000,1.0000,10,7,1,False,7.0000,0.2857,boundary duplicate invalid negative single,0,0,0
+Java/144,simplify,True,1.0000,7,7,0,1.0000,1.0000,2,13,1,False,13.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/145,orderByPoints,True,0.8857,35,31,4,1.0000,1.0000,20,6,1,False,6.0000,0.7143,invalid single,4,4,0
+Java/146,specialFilter,True,0.9000,10,9,1,1.0000,1.0000,8,7,1,False,7.0000,0.5714,duplicate invalid large,1,1,0
+Java/147,getMaxTriples,True,0.8696,23,20,3,1.0000,1.0000,10,4,1,False,4.0000,0.2857,duplicate empty invalid negative single,3,3,0
+Java/148,bf,True,0.8462,13,11,2,1.0000,0.8750,8,7,1,False,7.0000,0.2857,boundary duplicate invalid large negative,1,1,0
+Java/149,listSort,True,1.0000,6,6,0,1.0000,1.0000,4,7,1,False,7.0000,0.4286,boundary invalid large negative,0,0,0
+Java/150,xOrY,True,0.9091,11,10,1,1.0000,1.0000,6,10,1,False,10.0000,0.4286,duplicate empty invalid single,0,0,0
+Java/151,doubleTheDifference,True,0.9167,12,11,1,1.0000,1.0000,6,7,2,True,3.5000,0.4286,duplicate invalid large single,1,1,0
+Java/152,compare,True,1.0000,5,5,0,1.0000,1.0000,2,6,1,False,6.0000,0.4286,empty invalid large single,0,0,0
+Java/153,StrongestExtension,True,1.0000,6,6,0,1.0000,1.0000,4,9,1,False,9.0000,0.1429,boundary duplicate empty invalid large negative,0,0,0
+Java/154,cycpatternCheck,True,0.8462,13,11,2,1.0000,1.0000,6,6,1,False,6.0000,0.0000,boundary duplicate empty invalid large negative single,2,2,2
+Java/155,evenOddCount,True,0.8571,7,6,1,1.0000,1.0000,4,8,1,False,8.0000,0.5714,empty invalid single,1,1,0
+Java/156,intToMiniRoman,True,1.0000,9,9,0,1.0000,1.0000,4,14,1,False,14.0000,0.4286,duplicate empty invalid negative,0,0,0
+Java/157,rightAngleTriangle,True,0.7368,19,14,5,1.0000,0.8333,6,11,1,False,11.0000,0.1429,duplicate empty invalid large negative single,1,0,0
+Java/158,findMax,True,1.0000,3,3,0,1.0000,1.0000,0,10,1,False,10.0000,0.2857,boundary empty invalid large negative,0,0,0
+Java/159,eat,True,0.8750,8,7,1,1.0000,1.0000,2,6,1,False,6.0000,0.1429,duplicate empty invalid large negative single,1,1,0
+Java/160,doAlgebra,True,0.9231,39,36,3,1.0000,0.9375,16,4,1,False,4.0000,0.4286,boundary empty invalid negative,0,0,0
+Java/161,solve,True,1.0000,7,7,0,1.0000,1.0000,8,8,1,False,8.0000,0.0000,boundary duplicate empty invalid large negative single,0,0,0
+Java/162,stringToMd5,True,1.0000,4,4,0,1.0000,1.0000,2,4,1,False,4.0000,0.2857,boundary duplicate invalid negative single,0,0,0
+Java/163,generateIntegers,True,1.0000,3,3,0,1.0000,1.0000,2,4,1,False,4.0000,0.1429,boundary duplicate invalid large negative single,0,0,0

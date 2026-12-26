@@ -49,7 +49,7 @@
   </p>
   <div style="margin-top:auto">
     <p class="big" style="margin-bottom:2mm">We measured them, and found:</p>
-    <p class="hero">{{wrong_accepted}} wrong programs</p>
+    <p class="hero">{{wrong_proven}} wrong programs</p>
     <p class="big" style="margin-top:2mm">that HumanEval-X accepts as correct.</p>
   </div>
   <div class="num">1</div>
@@ -57,7 +57,7 @@
 
 <section class="slide">
   <p class="kicker">The tool</p>
-  <h2>Four techniques, one command</h2>
+  <h2>Five techniques, one command</h2>
   <div class="cols2">
     <div>
       <table>
@@ -70,6 +70,8 @@
             <td>Which categories of input does it never try?</td></tr>
         <tr><td><strong>Wrong-program check</strong><br><span class="note">written for this project</span></td>
             <td>Rebuilds each surviving mutant as a real program and re-runs the suite.</td></tr>
+        <tr><td><strong>Proving the fault</strong><br><span class="note">written for this project</span></td>
+            <td>Finds an input where the rebuilt program and the reference disagree.</td></tr>
       </table>
     </div>
     <div>
@@ -118,19 +120,22 @@ Collections.sort(result);  &lt;-- delete this</pre>
          and <code>HashSet</code> returns those in ascending order anyway. The word "sorted" is
          never actually tested.</p>
       <div class="band">
-        <p>One negative number would have caught it:<br>
-        <code>unique([8, -13])</code> returns <code>[8, -13]</code>, not <code>[-13, 8]</code>.</p>
+        <p>One negative number exposes it:<br>
+        <code>[1, 8, 22, -5]</code> comes back unsorted.</p>
       </div>
     </div>
     <div>
       <p><strong>And it is not an isolated case.</strong> {{survivors_boundary_share}} of all {{survivors}} surviving mutants are a single comparison moved by one:</p>
       <pre>distance &lt; threshold
     -&gt; distance &lt;= threshold</pre>
-      <p>Accepted by <code>Java/0</code>, which has 100% branch coverage. That is not a typo &mdash;
-         it is a <em>different specification</em>, "closer than" versus "no farther than", and the
-         benchmark cannot tell them apart.</p>
-      <p class="note">{{missing_negative}} of {{count}} suites never pass a negative number; {{missing_boundary}} never test a boundary. The
-         input-space analysis predicts exactly where mutation testing then finds the holes.</p>
+      <p>Accepted by <code>Java/0</code>, which has 100% branch coverage. Not a typo &mdash; a
+         <em>different specification</em>, "closer than" versus "no farther than". Proven by
+         <code>[-1.0, 3.5, 10.68, -2.5, -4.5]</code> with threshold <code>1.5</code>: two elements
+         exactly a threshold apart, which the benchmark never tests.</p>
+      <p class="note">{{missing_negative}} of {{count}} suites never pass a negative number;
+         {{missing_boundary}} never test a boundary. Of {{wrong_accepted}} accepted programs only
+         {{wrong_proven}} are proven wrong &mdash; the rest change the code without changing the
+         answer, and we do not count them.</p>
     </div>
   </div>
   <div class="num">4</div>
@@ -154,7 +159,9 @@ Collections.sort(result);  &lt;-- delete this</pre>
         <li><strong>Assert per case, not per suite.</strong> One assertion for twelve cases throws
             away which one failed, and makes a nearly-correct program look identical to a completely
             wrong one.</li>
-        <li><strong>Treat a surviving mutant as a missing test.</strong> Our {{wrong_built}} rebuilt programs are directly {{wrong_built}} test cases the benchmark should already contain.</li>
+        <li><strong>Treat a surviving mutant as a missing test.</strong> Each of our {{wrong_proven}}
+            proven-wrong programs comes with the input that exposes it &mdash; {{wrong_proven}} test
+            cases the benchmark should already contain, already written.</li>
       </ul>
       <div class="band" style="margin-top:6mm">
         <p><strong>Reproduce everything:</strong> <code>./run.sh</code><br>

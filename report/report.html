@@ -5,7 +5,7 @@
 <title>How good are the tests in HumanEval-X?</title>
 <style>
   @page { size: A4; margin: 13mm 15mm; }
-  body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.6pt; line-height: 1.36;
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.4pt; line-height: 1.33;
          color: #191919; margin: 0; }
   h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 2pt; letter-spacing: -0.2pt; }
   .sub { color: #666; font-size: 9.5pt; margin: 0 0 12pt; font-style: italic; }
@@ -59,15 +59,14 @@ specification, the benchmark reports a success that did not happen &mdash; and n
 usual pass@k number reveals it.
 </p>
 <p>
-We built a tool that measures the quality of those suites, and ran it over {{count}} Java problems. The suites turn out to be reasonable but systematically thin, and we confirmed
-<strong>{{wrong_accepted}} wrong programs that HumanEval-X accepts as correct</strong>.
+We built a tool that measures the quality of those suites, and ran it over {{count}} Java problems. The suites turn out to be reasonable but systematically thin, and we found <strong>{{wrong_proven}} programs that are demonstrably wrong &mdash; each with a concrete input on which it gives the wrong answer &mdash; and that HumanEval-X nevertheless accepts as correct</strong>.
 </p>
 
 <h2>2. The tool</h2>
 <p>
 The tool is driven by a single command, <code>./run.sh</code>. For each problem it generates a
 self-contained Maven project holding the reference solution and the benchmark's own test code,
-then applies four techniques:
+then applies five techniques:
 </p>
 <table>
   <tr><th style="width:21%">Technique</th><th style="width:25%">Implementation</th><th>What it answers</th></tr>
@@ -81,6 +80,8 @@ then applies four techniques:
   <tr><td><strong>Wrong-program check</strong></td><td>written for this project</td>
       <td>Rebuilds each surviving mutant as a real source edit and runs the benchmark's own suite
           against it.</td></tr>
+  <tr><td><strong>Proving the fault</strong></td><td>written for this project</td>
+      <td>Searches for an input on which the rebuilt program and the reference disagree.</td></tr>
 </table>
 <p>
 Two properties of the benchmark shaped the design. First, every problem defines a class
@@ -114,26 +115,40 @@ programs are weakest: at the boundary.
 </p>
 
 {{chart:mutation_vs_coverage.svg}}
-<p class="caption">Figure 1 &mdash; The {{weak}} problems whose suite misses at least one mutant. {{full_coverage_missing}} of them have complete branch coverage.</p>
+<p class="caption">Figure 1 &mdash; The 12 weakest of the {{weak}} problems whose suite misses at
+least one mutant. Across all {{count}}, {{full_coverage_missing}} problems have complete branch
+coverage and still miss one. Full table in <code>results.csv</code>.</p>
 
 
 <h3>Wrong programs that the benchmark accepts</h3>
 <p>
 A surviving mutant is only a complaint about bytecode. To make it a result, the tool rewrites the
 mutation as a real source edit and runs the benchmark's unmodified suite against the rebuilt
-program. Of {{wrong_built}} such programs, <strong>{{wrong_accepted}} were accepted</strong>. That ratio is high by construction
-&mdash; these were built from mutants already known to survive &mdash; and that is exactly its value:
-it shows the survivors are genuine faults rather than <em>equivalent mutants</em>, the standard
-objection to mutation scores. The one exception is instructive too: in <code>Java/32</code>, changing
-<code>*</code> to <code>/</code> makes the search loop run forever, and a program that never
-terminates is one the suite does reject.
+program. Of {{wrong_built}} such programs, {{wrong_accepted}} were accepted.
+</p>
+<p>
+That number, on its own, proves nothing. A suite accepting a rebuilt mutant says only what
+&ldquo;the mutant survived&rdquo; already said, and it cannot distinguish a real fault from an
+<em>equivalent mutant</em> &mdash; an edit that changes the code without changing what it computes.
+This benchmark is full of them. In <code>Java/0</code>, widening the outer loop to
+<code>i &lt;= numbers.size()</code> looks like a textbook off-by-one, but the inner loop starts at
+<code>i + 1</code> and is bounded by the same size, so the extra iteration executes nothing and the
+program returns exactly the same answers. We counted that as a missed fault in an earlier draft of
+this report. It is not one.
+</p>
+<p>
+So every accepted program is run against the reference solution on {{trials}} generated inputs,
+drawn both at random and from the literals of the benchmark's own tests, looking for one where the
+two disagree. <strong>{{wrong_proven}} of the {{wrong_accepted}} are proven wrong this way</strong>,
+each with a concrete input; the remaining {{wrong_equivalent}} we do not count. That is the honest
+figure, and every one of the {{wrong_proven}} comes with the test case the benchmark is missing.
 </p>
 
 <h2>4. Four problems in depth</h2>
 <p>
-We chose these four to span both difficulty and failure mode: a trivial problem, two easy ones, and
-the hardest in the sample. Three have perfect branch coverage, which is what makes them worth
-reading.
+These four span difficulty and failure mode: a one-line problem whose specification is never
+tested, two with perfect branch coverage and proven faults behind it, and the lowest-scoring suite
+in the benchmark.
 </p>
 
 <h3>Java/34 &mdash; <code>unique</code>: the specification is not tested at all</h3>
@@ -144,40 +159,46 @@ surviving mutant deletes the sort:
 <pre>result = new ArrayList&lt;&gt;(new HashSet&lt;&gt;(l));
 Collections.sort(result);   &lt;-- delete this line</pre>
 <p>
-We rebuilt and ran it: a version of <code>unique</code> that <strong>never sorts</strong> is accepted by
-HumanEval-X. The reason is that the one test input, <code>[5,3,5,2,3,3,9,0,123]</code>, consists of
-small non-negative integers, and <code>HashSet</code> happens to return those in ascending order, so
-the missing sort is invisible. The word "sorted" in the specification is, in effect, untested. A
-single negative number would have caught it: <code>unique([8, -13])</code> returns
-<code>[8, -13]</code> instead of <code>[-13, 8]</code>.
+We rebuilt and ran it by hand: a version of <code>unique</code> that <strong>never sorts</strong> is
+accepted by HumanEval-X. The one test input, <code>[5,3,5,2,3,3,9,0,123]</code>, is all small
+non-negative integers, and <code>HashSet</code> happens to return those in ascending order, so the
+missing sort is invisible. The word "sorted" in the specification is, in effect, untested. One
+negative number exposes it &mdash; <code>[1, 8, 22, -5]</code> comes back unsorted.
 </p>
 
-<h3>Java/0 &mdash; <code>hasCloseElements</code>: two accepted off-by-ones</h3>
+<h3>Java/0 &mdash; <code>hasCloseElements</code>: one real fault, one illusion</h3>
 <p>
-100% statement and branch coverage, 85% mutation score, two accepted wrong programs:
+100% statement and branch coverage, two accepted programs, and they are not alike. Widening the
+outer loop to <code>i &lt;= numbers.size()</code> looks like an off-by-one, but the inner loop runs
+from <code>i + 1</code> to the same bound, so the extra iteration does nothing: no input
+distinguishes it, and we do not count it. The other one is real:
 </p>
-<pre>for (int i = 0; i &lt; numbers.size(); i++)   ->   i &lt;= numbers.size()
-if (distance &lt; threshold)                  ->   distance &lt;= threshold</pre>
+<pre>if (distance &lt; threshold)  -&gt;  distance &lt;= threshold</pre>
 <p>
-The second is not a typo but a different specification &mdash; "closer than the threshold" versus "no
-farther than the threshold" &mdash; and the benchmark cannot tell the two apart. No test ever places
-two elements <em>exactly</em> the threshold apart, which is the one input that distinguishes them.
-</p>
-
-<h3>Java/24 &mdash; <code>largestDivisor</code>: where coverage does complain</h3>
-<p>
-The only problem of the four whose branch coverage is below 100% (75%), and its mutation score is
-the second-lowest (67%). When a suite is thin enough, coverage notices; our point is not that
-coverage is useless, but that it goes quiet long before the suite is actually adequate.
+That is a different specification &mdash; "closer than the threshold" versus "no farther than" &mdash;
+and the search found the input that proves it: <code>[-1.0, 3.5, 10.68, -2.5, -4.5]</code> with
+threshold <code>1.5</code>, where <code>-1.0</code> and <code>-2.5</code> sit <em>exactly</em> 1.5
+apart. The reference says false, the mutant says true, and no test in the benchmark ever places two
+elements exactly a threshold apart.
 </p>
 
-<h3>Java/32 &mdash; <code>findZero</code>: the hardest problem, the weakest suite</h3>
+<h3>Java/33 &mdash; <code>sortThird</code>: an accepted program that crashes</h3>
 <p>
-Full branch coverage, 70% mutation score, four accepted wrong programs &mdash; including both loop
-conditions of the bisection search being relaxed from <code>&gt;</code> to <code>&gt;=</code>. This suite
-is also the only one in the sample that <em>generates</em> its cases, looping over 100 random
-polynomials with a fixed seed, and it still misses the most. Volume of test data is not the same as
-coverage of behaviour.
+Here the same loop-bound edit <em>is</em> a fault. With <code>i &lt;= l.size()</code> the loop reads
+one element past the end, and on <code>[8, 11, 3]</code> the program throws
+<code>IndexOutOfBoundsException</code> where the reference returns the list unchanged. The
+benchmark accepts it, because no case in its suite passes a list whose length is a multiple of
+three. A suite with 100% branch coverage does not notice a program that crashes.
+</p>
+
+<h3>Java/124 &mdash; <code>validDate</code>: the weakest suite, and the limits of our method</h3>
+<p>
+The lowest mutation score in the benchmark, {{lowest_mutation}}, on a substantial method: 48
+mutants, 34 branches, and only 71% of those branches reached. Two rebuilt programs are accepted
+&mdash; one of them rejects the 1st of February &mdash; yet our search found no input proving either,
+because the arguments are formatted date strings and neither random generation nor perturbing the
+test's own literals reliably produces a valid one. The suite is plainly weak; our method cannot
+prove it here. That is a limit of the technique, not a clean bill of health.
 </p>
 
 <h2>5. The input-space gap</h2>
@@ -208,35 +229,36 @@ mutant.
   <li><strong>Assert per case, not per suite.</strong> One assertion for a whole suite throws away
       which case failed, and makes a partially-correct program indistinguishable from a completely
       wrong one.</li>
-  <li><strong>Treat a surviving mutant as a missing test, not a curiosity.</strong> Our {{wrong_built}} rebuilt programs are, directly, {{wrong_built}} test cases the benchmark should contain.</li>
+  <li><strong>Treat a surviving mutant as a missing test, not a curiosity.</strong> Our {{wrong_proven}} proven-wrong programs come with the input that exposes each one: that is {{wrong_proven}} test cases the benchmark should already contain, written for it.</li>
 </ul>
 
 <h2>7. Threats to validity</h2>
 <ul>
-  <li><strong>Sample.</strong> 40 of 164 Java problems, taken in order rather than at random; the
-      tool runs all 164 with <code>./run.sh --all</code>. Java only &mdash; HumanEval-X's other
-      languages may differ.</li>
-  <li><strong>Small mutant counts.</strong> Some solutions are only a few lines and generate one or
-      two mutants, so their individual scores are noisy. <code>Java/34</code> scores 50% on a single
-      surviving mutant; the aggregate figures are more reliable than any single problem's.</li>
+  <li><strong>Coverage of the benchmark.</strong> All {{count}} Java problems were measured; the
+      other languages ship different test code and may differ.</li>
+  <li><strong>&ldquo;Not proven&rdquo; is not &ldquo;equivalent&rdquo;.</strong> The search for a
+      distinguishing input is random, not exhaustive. Failing to find one does not prove the two
+      programs agree everywhere, so {{wrong_proven}} is a floor on the number of real faults, not a
+      ceiling. The generator also handles only the common parameter types, so some problems are
+      skipped entirely.</li>
+  <li><strong>Small mutant counts.</strong> Short solutions generate one or two mutants, so their
+      individual scores are noisy; the aggregate figures are the reliable ones.</li>
   <li><strong>Wrong-program coverage.</strong> The rebuilder reproduces only boundary and arithmetic
       mutators in source, so {{wrong_built}} of the {{survivors}} survivors were rebuilt. Survivors of other mutators &mdash;
-      including <code>Java/34</code>'s deleted sort, which we verified by hand &mdash; are not counted in the {{wrong_accepted}}.</li>
-  <li><strong>Input-space analysis is static.</strong> It recognises categories by pattern-matching
-      the literals in the test source, so it can miss a category supplied indirectly, and it counts
-      <em>call sites</em> rather than cases &mdash; a suite that generates cases in a loop, as
-      <code>Java/32</code> does, runs far more than it appears to.</li>
-  <li><strong>Branchless solutions.</strong> A solution with no branch is reported as fully covered;
-      those {{branchless}} problems are excluded from the mean branch coverage rather than counted as 100%.</li>
+      including <code>Java/34</code>'s deleted sort, which we verified by hand &mdash; are not counted in the {{wrong_proven}}.</li>
+  <li><strong>Input-space analysis is static.</strong> It matches literals in the test source, so a
+      category supplied indirectly is missed, and it counts <em>call sites</em>, not cases: the six
+      suites that generate cases in a loop run far more than they appear to.</li>
+  <li><strong>Branchless solutions.</strong> The {{branchless}} solutions with no branch are
+      excluded from the mean branch coverage rather than counted as fully covered.</li>
 </ul>
 
 </div>
 
 <footer>
-Measured on {{count}} problems from HumanEval-X (THUDM/humaneval-x, Java split,
-SHA-256 <code>{{sha}}</code>).
-Tooling: PIT 1.17.4, JaCoCo 0.8.12, JUnit 5.11.4, OpenJDK 21.
-Full data in <code>results/results.csv</code>; source and reproduction instructions in the repository.
+All {{count}} problems of HumanEval-X (THUDM/humaneval-x, Java split, SHA-256
+<code>{{sha}}</code>). PIT 1.17.4, JaCoCo 0.8.12, JUnit 5.11.4, OpenJDK 21. Full data in
+<code>results/results.csv</code>; source and reproduction instructions in the repository.
 </footer>
 
 </body>

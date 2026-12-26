@@ -14,9 +14,21 @@ The tool reports, for each problem it is given:
 | Input-space analysis | written here, `tool/analysis.py` | Which categories of input does the suite never try? |
 | Static metrics | written here, `tool/analysis.py` | How many call sites and assertions does the suite have? |
 | Wrong programs | written here, `tool/wrong_programs.py` | Rebuilds each surviving mutant as a real program and runs the benchmark's own suite against it |
+| Proving the fault | written here, `tool/distinguish.py` | Searches for an input on which the rebuilt program and the reference disagree |
 
-The last one is what turns a report into evidence: a wrong program that the suite accepts is a
-program HumanEval-X would count as a correct answer.
+The last two are what turn a report into evidence. A wrong program the suite accepts is a program
+HumanEval-X would count as a correct answer — but only if the edit changed the behaviour at all.
+Many do not: widening `i < numbers.size()` to `i <= numbers.size()` in `Java/0` runs one extra
+iteration whose inner loop body never executes, so the program computes exactly the same answers.
+That is an *equivalent mutant*, and counting it as a missed fault would overstate the result by a
+wide margin — on the full run it is the difference between 79 accepted programs and the far smaller
+number that are actually wrong.
+
+So every accepted program is then run against the reference on hundreds of generated inputs,
+looking for one where the two disagree. An input that distinguishes them proves the fault is real,
+and is itself exactly the test case the benchmark is missing. Inputs come both from random
+generation and from the literals of the benchmark's own tests, lightly perturbed — no random
+generator was going to invent `"02-01-2020"` for a date validator.
 
 ## Requirements
 
@@ -52,10 +64,12 @@ and writes everything to `results/`.
 Everything lands in `results/`:
 
 * `results.csv` — one row per problem: mutation score, coverage, call-site and assertion counts,
-  the categories of input that are missing, and how many wrong programs the suite accepted.
+  the categories of input that are missing, how many wrong programs the suite accepted, and how
+  many of those are proven to compute a different answer.
   This is also the table view of the charts.
-* `results.json` — the same, plus every surviving mutant and every wrong program that was
-  built, and the SHA-256 of the exact copy of the dataset that was measured.
+* `results.json` — the same, plus every surviving mutant, every wrong program that was built with
+  the input that proves it wrong where one was found, and the SHA-256 of the exact copy of the
+  dataset that was measured.
 * `mutation_vs_coverage.svg`, `mutation_vs_coverage_top.svg`,
   `mutation_score_distribution.svg`, `missing_categories.svg`
 
@@ -94,6 +108,7 @@ of twelve cases still reports a single pass-or-fail verdict.
 | `tool/measure.py` | runs Maven, and reads JaCoCo's CSV and PIT's XML |
 | `tool/analysis.py` | input-space analysis and the static metrics |
 | `tool/wrong_programs.py` | rebuilds surviving mutants as real programs and re-runs the suite |
+| `tool/distinguish.py` | finds an input that proves a rebuilt program really is wrong |
 | `tool/charts.py` | writes the charts as SVG |
 | `build_docs.py` | builds the report and the slides from the results |
 
