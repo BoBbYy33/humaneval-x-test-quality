@@ -38,13 +38,63 @@ def _chrome():
 
 
 def _substitutions():
+    """Every figure the documents quote, computed from the results.
+
+    The prose cites these by name rather than spelling numbers out, so re-running the tool over a
+    different set of problems can never leave a stale figure in the report or on a slide.
+    """
+    import collections
+
     with io.open(os.path.join(RESULTS, "results.json"), encoding="utf-8") as source:
         results = json.load(source)
     problems = results["problems"]
+
+    branching = [p for p in problems if p["branches_total"] > 0]
+    full_coverage = [p for p in branching if p["branch_coverage"] == 1.0]
+    missing_a_mutant = [p for p in full_coverage if p["mutation_score"] < 1.0]
+    survivors = collections.Counter(
+        mutant.get("mutator", "").split(".")[-1]
+        for problem in problems for mutant in problem["surviving_mutants"])
+    missing = collections.Counter(
+        category for problem in problems for category in problem["categories_missing"])
+
+    def mean(values):
+        values = list(values)
+        return sum(values) / len(values) if values else 0.0
+
+    def group(*names):
+        return sum(count for name, count in survivors.items()
+                   if any(name.startswith(prefix) for prefix in names))
+
+    total_survivors = sum(survivors.values())
+    boundary = group("ConditionalsBoundary")
+
     return {
         "count": str(len(problems)),
         "sha": results["dataset"]["sha256"],
-        "weak": str(sum(1 for problem in problems if problem["mutation_score"] < 1.0)),
+        "weak": str(sum(1 for p in problems if p["mutation_score"] < 1.0)),
+        "mean_mutation": "%.1f%%" % (100 * mean(p["mutation_score"] for p in problems)),
+        "mean_branch": "%.1f%%" % (100 * mean(p["branch_coverage"] for p in branching)),
+        "branching": str(len(branching)),
+        "branchless": str(len(problems) - len(branching)),
+        "full_coverage": str(len(full_coverage)),
+        "full_coverage_missing": str(len(missing_a_mutant)),
+        "survivors": str(total_survivors),
+        "survivors_boundary": str(boundary),
+        "survivors_boundary_share": "%.0f%%" % (100 * boundary / total_survivors)
+                                    if total_survivors else "0%",
+        "survivors_remove": str(group("RemoveConditional")),
+        "survivors_math": str(group("Math")),
+        "survivors_return": str(group("PrimitiveReturns", "EmptyObjectReturnVals",
+                                      "BooleanTrueReturn", "BooleanFalseReturn",
+                                      "NullReturnVals")),
+        "wrong_built": str(sum(p["wrong_programs_built"] for p in problems)),
+        "wrong_accepted": str(sum(p["wrong_programs_accepted"] for p in problems)),
+        "missing_invalid": str(missing["invalid"]),
+        "missing_negative": str(missing["negative"]),
+        "missing_boundary": str(missing["boundary"]),
+        "missing_empty": str(missing["empty"]),
+        "suites_passing": str(sum(1 for p in problems if p["suite_passes"])),
     }
 
 

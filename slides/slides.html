@@ -49,7 +49,7 @@
   </p>
   <div style="margin-top:auto">
     <p class="big" style="margin-bottom:2mm">We measured them, and found:</p>
-    <p class="hero">19 wrong programs</p>
+    <p class="hero">{{wrong_accepted}} wrong programs</p>
     <p class="big" style="margin-top:2mm">that HumanEval-X accepts as correct.</p>
   </div>
   <div class="num">1</div>
@@ -81,8 +81,7 @@
       </div>
       <pre>if (correct.contains(false))
     throw new AssertionError();</pre>
-      <p>Twelve cases, <strong>one verdict</strong>, no idea which failed. Across all 40 problems the
-         assertion count is exactly one. The tool wraps that <code>main</code> in JUnit so PIT and
+      <p>Twelve cases, <strong>one verdict</strong>, no idea which failed. Across all {{count}} problems the assertion count is exactly one. The tool wraps that <code>main</code> in JUnit so PIT and
          JaCoCo can drive it.</p>
     </div>
   </div>
@@ -90,13 +89,13 @@
 </section>
 
 <section class="slide">
-  <p class="kicker">Results &middot; 40 Java problems</p>
+  <p class="kicker">Results &middot; {{count}} Java problems</p>
   <h2>Coverage is not the signal</h2>
   <div class="stats">
-    <div class="stat"><div class="v">92.8%</div><div class="l">mean mutation score</div></div>
-    <div class="stat"><div class="v">97.7%</div><div class="l">mean branch coverage</div></div>
-    <div class="stat"><div class="v">9 of 30</div><div class="l">problems with <em>full</em> branch coverage still miss a mutant</div></div>
-    <div class="stat"><div class="v">40 of 40</div><div class="l">suites never try an invalid input</div></div>
+    <div class="stat"><div class="v">{{mean_mutation}}</div><div class="l">mean mutation score</div></div>
+    <div class="stat"><div class="v">{{mean_branch}}</div><div class="l">mean branch coverage</div></div>
+    <div class="stat"><div class="v">{{full_coverage_missing}} of {{full_coverage}}</div><div class="l">problems with <em>full</em> branch coverage still miss a mutant</div></div>
+    <div class="stat"><div class="v">{{missing_invalid}} of {{count}}</div><div class="l">suites never try an invalid input</div></div>
   </div>
   {{chart:mutation_vs_coverage_top.svg}}
   <p class="note" style="text-align:center;margin-top:3mm">
@@ -124,14 +123,13 @@ Collections.sort(result);  &lt;-- delete this</pre>
       </div>
     </div>
     <div>
-      <p><strong>And it is not an isolated case.</strong> Half of all 32 surviving mutants are a
-         single comparison moved by one:</p>
+      <p><strong>And it is not an isolated case.</strong> {{survivors_boundary_share}} of all {{survivors}} surviving mutants are a single comparison moved by one:</p>
       <pre>distance &lt; threshold
     -&gt; distance &lt;= threshold</pre>
       <p>Accepted by <code>Java/0</code>, which has 100% branch coverage. That is not a typo &mdash;
          it is a <em>different specification</em>, "closer than" versus "no farther than", and the
          benchmark cannot tell them apart.</p>
-      <p class="note">36 of 40 suites never pass a negative number; 18 never test a boundary. The
+      <p class="note">{{missing_negative}} of {{count}} suites never pass a negative number; {{missing_boundary}} never test a boundary. The
          input-space analysis predicts exactly where mutation testing then finds the holes.</p>
     </div>
   </div>
@@ -145,10 +143,8 @@ Collections.sort(result);  &lt;-- delete this</pre>
     <div>
       <ul>
         <li><strong>Report mutation score alongside pass@k.</strong> One PIT run per problem. It is
-            the only measure we tried that correlates with accepting wrong programs &mdash; branch
-            coverage, at 97.7%, discriminates almost nothing.</li>
-        <li><strong>Add a boundary case for every comparison.</strong> Half the surviving mutants
-            are one moved comparison.</li>
+            the only measure we tried that correlates with accepting wrong programs &mdash; branch coverage, at {{mean_branch}}, discriminates almost nothing.</li>
+        <li><strong>Add a boundary case for every comparison.</strong> {{survivors_boundary_share}} of the surviving mutants are one moved comparison.</li>
         <li><strong>Add one negative, one empty, one single-element case per problem.</strong>
             Cheap, mechanical, and enough to catch <code>Java/34</code>.</li>
       </ul>
@@ -158,8 +154,7 @@ Collections.sort(result);  &lt;-- delete this</pre>
         <li><strong>Assert per case, not per suite.</strong> One assertion for twelve cases throws
             away which one failed, and makes a nearly-correct program look identical to a completely
             wrong one.</li>
-        <li><strong>Treat a surviving mutant as a missing test.</strong> Our 20 rebuilt programs are
-            directly 20 test cases the benchmark should already contain.</li>
+        <li><strong>Treat a surviving mutant as a missing test.</strong> Our {{wrong_built}} rebuilt programs are directly {{wrong_built}} test cases the benchmark should already contain.</li>
       </ul>
       <div class="band" style="margin-top:6mm">
         <p><strong>Reproduce everything:</strong> <code>./run.sh</code><br>
